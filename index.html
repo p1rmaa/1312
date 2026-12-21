@@ -209,16 +209,16 @@
             border-radius: 28px;
             padding: 6px;
             display: flex; align-items: stretch; gap: 2px;
-            width: calc(100% - 28px); max-width: 400px;
+            width: calc(100% - 28px); max-width: 420px;
         }
         .dock-btn {
             flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-            padding: 9px 4px 8px; border-radius: 22px;
-            font-family: inherit; font-size: 11.5px; font-weight: 600; letter-spacing: -0.01em;
+            padding: 9px 2px 8px; border-radius: 22px;
+            font-family: inherit; font-size: 11px; font-weight: 600; letter-spacing: -0.01em;
             color: var(--text-secondary); background: transparent; border: none; cursor: pointer;
             transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1); white-space: nowrap;
         }
-        .dock-btn svg { width: 22px; height: 22px; }
+        .dock-btn svg { width: 21px; height: 21px; }
         .dock-btn:active { transform: scale(0.95); }
         .dock-btn.active { background: var(--accent-blue-glow); color: var(--accent-blue); }
 
@@ -253,6 +253,7 @@
             transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease; cursor: pointer;
         }
         .action-btn:active { transform: scale(0.96); }
+        .action-btn:disabled { opacity: 0.55; cursor: not-allowed; }
         .code-box { background: var(--code-bg); border: 1px solid var(--card-border); }
 
         .modal-overlay {
@@ -285,8 +286,8 @@
         .niche-pill.active { background: var(--chip-bg); border-color: var(--chip-bg); color: var(--chip-ink); }
 
         .field {
-            width: 100%; font-family: inherit; font-size: 16px; font-weight: 600;
-            padding: 13px 15px; border-radius: 16px; outline: none;
+            width: 100%; font-family: inherit; font-size: 15px; font-weight: 600;
+            padding: 12px 14px; border-radius: 14px; outline: none;
             color: var(--text-primary); background: var(--track-bg);
             border: 1px solid var(--hero-border);
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -357,6 +358,129 @@
         .todo-item.done .todo-text { opacity: 0.5; }
         .todo-item.done .todo-text b { text-decoration: line-through; }
         #todo-done-msg { transition: opacity 0.3s ease; }
+
+        /* ========== СТИЛИ ВКЛАДКИ «СТУДИЯ» (CapCut × Строгий Моушн) ========== */
+        .studio-stage-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        .studio-canvas-shell {
+            width: 220px;
+            height: 390px;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid var(--card-border-hover);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+            background: #0B0F17;
+            position: relative;
+        }
+        #studio-canvas {
+            width: 220px;
+            height: 390px;
+            display: block;
+        }
+        .studio-bg-switch {
+            display: inline-flex;
+            padding: 4px;
+            border-radius: 999px;
+            background: var(--pill-bg);
+            border: 1px solid var(--card-border);
+            gap: 4px;
+        }
+        .studio-bg-btn {
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .studio-bg-btn.active {
+            background: var(--chip-bg);
+            color: var(--chip-ink);
+        }
+        .studio-controls-bar {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 16px;
+            background: var(--track-bg);
+            border: 1px solid var(--card-border);
+        }
+        .capcut-timeline {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .capcut-ruler {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 4px 4px;
+            font-size: 9.5px;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--card-border);
+            position: relative;
+        }
+        .capcut-playhead-line {
+            position: absolute;
+            top: 22px;
+            bottom: 0;
+            left: 0%;
+            width: 2px;
+            background: var(--accent-emerald);
+            box-shadow: 0 0 8px var(--accent-emerald);
+            pointer-events: none;
+            z-index: 5;
+            border-radius: 2px;
+        }
+        .capcut-track {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 11px 12px;
+            border-radius: 14px;
+            cursor: pointer;
+            user-select: none;
+            text-align: left;
+            width: 100%;
+            font-family: inherit;
+            transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .capcut-track:active { transform: scale(0.98); }
+        .capcut-track.active-track {
+            background: linear-gradient(90deg, rgba(61, 190, 139, 0.22) 0%, rgba(61, 190, 139, 0.08) 100%);
+            border: 1.5px solid var(--accent-emerald);
+            color: var(--text-primary);
+        }
+        .capcut-track.locked-track {
+            background: var(--pill-bg);
+            border: 1px dashed var(--card-border-hover);
+            color: var(--text-secondary);
+        }
+        .capcut-editor-drawer {
+            display: none;
+            margin-top: 8px;
+            padding: 12px;
+            border-radius: 16px;
+            background: var(--track-bg);
+            border: 1px solid var(--hero-border);
+        }
+        .capcut-editor-drawer.open {
+            display: block;
+            animation: bentoReveal 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
     </style>
 </head>
 <body class="antialiased">
@@ -379,8 +503,110 @@
             </button>
         </header>
 
+        <!-- ВКЛАДКА 0 (ГЛАВНАЯ ПО УМОЛЧАНИЮ): СТУДИЯ -->
+        <main id="view-studio" class="view-section active space-y-3">
+            <!-- Верхняя часть: Предпросмотр 9:16 -->
+            <section class="bento-card glow-emerald tool-card cascade-item" style="animation-delay: 40ms;">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div>
+                        <div class="tool-kicker font-mono-tech">CapCut &times; Строгий Моушн</div>
+                        <h2 class="tool-title">Студия 9:16</h2>
+                    </div>
+                    <span class="font-mono-tech text-[10px] font-bold px-2.5 py-1 rounded-full" style="background: var(--track-bg); border: 1px solid var(--hero-border); color: var(--accent-emerald);">1080&times;1920</span>
+                </div>
+
+                <div class="studio-stage-wrap">
+                    <!-- Переключатель фона холста -->
+                    <div class="studio-bg-switch" role="group" aria-label="Фон сцены">
+                        <button type="button" class="studio-bg-btn active" data-studio-bg="dark">OLED #0B0F17</button>
+                        <button type="button" class="studio-bg-btn" data-studio-bg="light">Сетка #F2F2F2</button>
+                    </div>
+
+                    <!-- Холст 1080x1920, визуально 220x390 -->
+                    <div class="studio-canvas-shell">
+                        <canvas id="studio-canvas" width="1080" height="1920"></canvas>
+                    </div>
+
+                    <!-- Панель воспроизведения и таймкода -->
+                    <div class="studio-controls-bar">
+                        <button type="button" id="studio-play-btn" class="action-btn px-4 py-2 text-xs font-mono-tech flex items-center gap-1.5">
+                            <span>&#9654;</span><span id="studio-play-label">Пуск</span>
+                        </button>
+                        <div class="font-mono-tech text-[11px] font-bold tracking-wide" id="studio-timecode" style="color: var(--text-primary);">00:00.00 / 00:05.00</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Нижняя часть: Таймлайн и редактор в стиле CapCut -->
+            <section class="bento-card tool-card cascade-item" style="animation-delay: 100ms;">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <div class="tool-kicker font-mono-tech" style="color: var(--accent-blue);">Таймлайн &bull; Free</div>
+                        <h3 class="text-[16px] font-extrabold tracking-tight mt-0.5">Сцены и дорожки</h3>
+                    </div>
+                    <span class="font-mono-tech text-[10px] px-2 py-0.5 rounded-full" style="background: var(--pill-bg); color: var(--text-muted);">5.0 сек</span>
+                </div>
+
+                <div class="capcut-timeline">
+                    <div class="capcut-ruler font-mono-tech">
+                        <span>00:00</span><span>00:01</span><span>00:02</span><span>00:03</span><span>00:04</span><span>00:05</span>
+                    </div>
+                    <div class="capcut-playhead-line" id="studio-playhead"></div>
+
+                    <!-- Дорожка 1 (Активна) -->
+                    <button type="button" class="capcut-track active-track" id="track-scene-1">
+                        <div class="min-w-0">
+                            <div class="text-[12.5px] font-extrabold leading-tight">Сцена 01 &bull; Главный экран</div>
+                            <div class="font-mono-tech text-[10px] mt-0.5" style="color: var(--accent-emerald);">5.0с &bull; Нажми для правки</div>
+                        </div>
+                        <span class="font-mono-tech text-[10px] font-bold px-2 py-1 rounded-lg" style="background: var(--track-bg);">TXT</span>
+                    </button>
+
+                    <!-- Раскрывающийся редактор текста для Сцены 01 -->
+                    <div class="capcut-editor-drawer open" id="scene-1-editor">
+                        <label class="field-label" style="margin-top: 0;" for="studio-title-input">Заголовок</label>
+                        <input id="studio-title-input" class="field" type="text" maxlength="64" value="Создавай моушн за 60 секунд">
+
+                        <label class="field-label" style="margin-top: 12px;" for="studio-badge-input">Плашка снизу</label>
+                        <input id="studio-badge-input" class="field" type="text" maxlength="32" value="MOTION // CODE &bull; 9:16">
+
+                        <button type="button" id="studio-apply-btn" class="action-btn w-full py-3 mt-3 text-xs font-mono-tech uppercase tracking-wider">Обновить кадр</button>
+                    </div>
+
+                    <!-- Дорожка 2 (Заблокирована PRO) -->
+                    <button type="button" class="capcut-track locked-track" data-go="pro">
+                        <div class="min-w-0">
+                            <div class="text-[12.5px] font-bold leading-tight">+ Добавить 2-ю сцену (PRO 150 &#9733;)</div>
+                            <div class="font-mono-tech text-[10px] mt-0.5" style="color: var(--text-muted);">Переходы, графики и тайминги</div>
+                        </div>
+                        <span class="text-sm" aria-hidden="true">&#128274;</span>
+                    </button>
+
+                    <!-- Дорожка 3 (Заблокирована PRO) -->
+                    <button type="button" class="capcut-track locked-track" data-go="pro">
+                        <div class="min-w-0">
+                            <div class="text-[12.5px] font-bold leading-tight">Анимированные субтитры / 16:9 (PRO 150 &#9733;)</div>
+                            <div class="font-mono-tech text-[10px] mt-0.5" style="color: var(--text-muted);">Автоподсветка слов &bull; YouTube</div>
+                        </div>
+                        <span class="text-sm" aria-hidden="true">&#128274;</span>
+                    </button>
+                </div>
+
+                <!-- Кнопки экспорта -->
+                <div class="grid grid-cols-1 gap-2.5 mt-4">
+                    <button type="button" id="studio-export-btn" class="action-btn w-full py-3.5 text-xs font-mono-tech uppercase tracking-wider">
+                        Скачать видео (.webm)
+                    </button>
+                    <button type="button" id="studio-nowm-btn" class="btn-ghost w-full py-3 text-xs font-mono-tech tracking-wider" data-go="pro">
+                        Убрать водяной знак &#128274; (PRO)
+                    </button>
+                </div>
+                <p class="tool-note" id="studio-export-status">Экспорт 1080&times;1920 60fps (8 Мбит/с) прямо в браузере со встроенным водяным знаком @motioncode_ai_bot.</p>
+            </section>
+        </main>
+
         <!-- ВКЛАДКА 1: ОБУЧЕНИЕ (бесплатные интерактивные инструменты) -->
-        <main id="view-dashboard" class="view-section active">
+        <main id="view-dashboard" class="view-section">
 
             <div class="sec-row first cascade-item" style="animation-delay: 40ms;">
                 <h2 class="sec-h">Инструменты на старт</h2>
@@ -544,7 +770,11 @@
 
     <!-- Нижний таб-бар -->
     <nav class="floating-dock" aria-label="Навигация">
-        <button type="button" class="dock-btn active" data-view="dashboard">
+        <button type="button" class="dock-btn active" data-view="studio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"></rect><polygon points="10 8.5 16 12 10 15.5 10 8.5"></polygon></svg>
+            <span>Студия</span>
+        </button>
+        <button type="button" class="dock-btn" data-view="dashboard">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
             <span>Обучение</span>
         </button>
@@ -694,12 +924,14 @@
             // 7. Переключение вкладок Floating Dock Bar
             const dockButtons = document.querySelectorAll('.dock-btn');
             const views = {
+                studio: document.getElementById('view-studio'),
                 dashboard: document.getElementById('view-dashboard'),
                 templates: document.getElementById('view-templates'),
                 pro: document.getElementById('view-pro')
             };
 
             function switchView(name) {
+                if (!views[name]) return;
                 dockButtons.forEach((btn) => {
                     btn.classList.toggle('active', btn.getAttribute('data-view') === name);
                 });
@@ -718,12 +950,377 @@
                 el.addEventListener('click', () => switchView(el.getAttribute('data-go')));
             });
 
-
-            // 10. Инструменты вкладки «Обучение»
             function haptic() {
                 try { if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged(); } catch (e) {}
             }
 
+            // ========== 8. СТУДИЯ (Canvas 1080x1920 + Web Audio + MediaRecorder) ==========
+            const sCanvas = document.getElementById('studio-canvas');
+            const sCtx = sCanvas.getContext('2d');
+            const sPlayBtn = document.getElementById('studio-play-btn');
+            const sPlayLabel = document.getElementById('studio-play-label');
+            const sTimecode = document.getElementById('studio-timecode');
+            const sPlayhead = document.getElementById('studio-playhead');
+            const sTitleInput = document.getElementById('studio-title-input');
+            const sBadgeInput = document.getElementById('studio-badge-input');
+            const sApplyBtn = document.getElementById('studio-apply-btn');
+            const sTrack1 = document.getElementById('track-scene-1');
+            const sEditorDrawer = document.getElementById('scene-1-editor');
+            const sExportBtn = document.getElementById('studio-export-btn');
+            const sExportStatus = document.getElementById('studio-export-status');
+            const sBgBtns = document.querySelectorAll('[data-studio-bg]');
+
+            const STUDIO_DURATION = 5.0; // секунд
+            let studioBg = 'dark'; // 'dark' (#0B0F17) | 'light' (#F2F2F2)
+            let studioTitle = sTitleInput.value.trim();
+            let studioBadge = sBadgeInput.value.trim();
+            let studioRaf = null;
+            let studioPlaying = false;
+            let studioExporting = false;
+            let studioAudioCtx = null;
+            let studioFiredWords = -1;
+            let studioBadgeFired = false;
+
+            function getStudioAudio() {
+                if (!studioAudioCtx) {
+                    try { studioAudioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+                }
+                if (studioAudioCtx && studioAudioCtx.state === 'suspended') {
+                    try { studioAudioCtx.resume(); } catch (e) {}
+                }
+                return studioAudioCtx;
+            }
+
+            function playSoftClick(freq) {
+                const ac = getStudioAudio();
+                if (!ac) return;
+                const now = ac.currentTime;
+                const osc = ac.createOscillator();
+                const gain = ac.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+                osc.frequency.exponentialRampToValueAtTime(freq * 0.62, now + 0.055);
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(0.11, now + 0.006);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+                osc.connect(gain);
+                gain.connect(ac.destination);
+                osc.start(now);
+                osc.stop(now + 0.07);
+            }
+
+            // Пружинный easing (overshoot)
+            function springOut(t) {
+                if (t <= 0) return 0;
+                if (t >= 1) return 1;
+                const c4 = (2 * Math.PI) / 3;
+                return Math.pow(2, -9 * t) * Math.sin((t * 10 - 0.75) * c4) + 1;
+            }
+
+            function formatTC(sec) {
+                const s = Math.max(0, Math.min(STUDIO_DURATION, sec));
+                const whole = Math.floor(s);
+                const cs = Math.floor((s - whole) * 100);
+                return '00:' + String(whole).padStart(2, '0') + '.' + String(cs).padStart(2, '0');
+            }
+
+            function drawRoundedRect(c, x, y, width, height, r) {
+                c.beginPath();
+                c.moveTo(x + r, y);
+                c.arcTo(x + width, y, x + width, y + height, r);
+                c.arcTo(x + width, y + height, x, y + height, r);
+                c.arcTo(x, y + height, x, y, r);
+                c.arcTo(x, y, x + width, y, r);
+                c.closePath();
+            }
+
+            function wrapWordsToLines(c, words, maxWidth) {
+                const lines = [];
+                let line = [];
+                words.forEach((word, idx) => {
+                    const test = line.map(w => w.text).concat(word).join(' ');
+                    if (c.measureText(test).width > maxWidth && line.length > 0) {
+                        lines.push(line);
+                        line = [{ text: word, idx }];
+                    } else {
+                        line.push({ text: word, idx });
+                    }
+                });
+                if (line.length > 0) lines.push(line);
+                return lines;
+            }
+
+            function renderStudioFrame(t, playSounds) {
+                const W = 1080;
+                const H = 1920;
+                const isLight = studioBg === 'light';
+
+                // 1. Фон
+                sCtx.fillStyle = isLight ? '#F2F2F2' : '#0B0F17';
+                sCtx.fillRect(0, 0, W, H);
+
+                // Инженерная сетка (для светлого фона ярко выражена, для тёмного — деликатная)
+                sCtx.save();
+                sCtx.strokeStyle = isLight ? 'rgba(13, 17, 23, 0.08)' : 'rgba(61, 190, 139, 0.06)';
+                sCtx.lineWidth = 2;
+                const step = 90;
+                for (let x = 0; x <= W; x += step) {
+                    sCtx.beginPath();
+                    sCtx.moveTo(x, 0);
+                    sCtx.lineTo(x, H);
+                    sCtx.stroke();
+                }
+                for (let y = 0; y <= H; y += step) {
+                    sCtx.beginPath();
+                    sCtx.moveTo(0, y);
+                    sCtx.lineTo(W, y);
+                    sCtx.stroke();
+                }
+                sCtx.restore();
+
+                // Декоративное мягкое свечение
+                const grad = sCtx.createRadialGradient(W / 2, H * 0.44, 60, W / 2, H * 0.44, 540);
+                if (isLight) {
+                    grad.addColorStop(0, 'rgba(31, 143, 101, 0.14)');
+                    grad.addColorStop(1, 'rgba(242, 242, 242, 0)');
+                } else {
+                    grad.addColorStop(0, 'rgba(61, 190, 139, 0.22)');
+                    grad.addColorStop(1, 'rgba(11, 15, 23, 0)');
+                }
+                sCtx.fillStyle = grad;
+                sCtx.fillRect(0, 0, W, H);
+
+                // Верхний прогресс-бар сцены
+                sCtx.fillStyle = isLight ? 'rgba(13,17,23,0.1)' : 'rgba(255,255,255,0.1)';
+                drawRoundedRect(sCtx, 96, 120, W - 192, 10, 5);
+                sCtx.fill();
+                const progress = Math.max(0, Math.min(1, t / STUDIO_DURATION));
+                sCtx.fillStyle = isLight ? '#1F8F65' : '#3DBE8B';
+                drawRoundedRect(sCtx, 96, 120, (W - 192) * progress, 10, 5);
+                sCtx.fill();
+
+                // Технический кикер сверху
+                sCtx.font = '700 30px "JetBrains Mono", monospace';
+                sCtx.textAlign = 'center';
+                sCtx.textBaseline = 'middle';
+                sCtx.fillStyle = isLight ? '#1F8F65' : '#3DBE8B';
+                sCtx.fillText('SCENE 01  •  00:' + String(Math.floor(t)).padStart(2, '0') + ' / 00:05', W / 2, 190);
+
+                // 2. Главный заголовок с пружинным вылетом по словам
+                const rawWords = (studioTitle || 'MOTION // CODE').split(/\s+/).filter(Boolean);
+                sCtx.font = '800 94px "Manrope", -apple-system, sans-serif';
+                sCtx.textAlign = 'left';
+                sCtx.textBaseline = 'alphabetic';
+                const maxLineW = W - 192;
+                const lines = wrapWordsToLines(sCtx, rawWords, maxLineW);
+                const lineHeight = 116;
+                const totalTextH = lines.length * lineHeight;
+                const startY = H * 0.46 - totalTextH / 2 + 80;
+
+                lines.forEach((lineObj, li) => {
+                    const fullText = lineObj.map(w => w.text).join(' ');
+                    const fullW = sCtx.measureText(fullText).width;
+                    let curX = (W - fullW) / 2;
+                    const baseY = startY + li * lineHeight;
+
+                    lineObj.forEach((wObj) => {
+                        const appearAt = 0.25 + wObj.idx * 0.16;
+                        const localT = (t - appearAt) / 0.65;
+                        const p = springOut(Math.max(0, Math.min(1, localT)));
+                        const alpha = Math.max(0, Math.min(1, localT * 2.2));
+
+                        if (playSounds && localT >= 0 && wObj.idx > studioFiredWords) {
+                            studioFiredWords = wObj.idx;
+                            playSoftClick(1100 + wObj.idx * 95);
+                        }
+
+                        sCtx.save();
+                        sCtx.globalAlpha = alpha;
+                        const offsetY = (1 - p) * 90;
+                        const scale = 0.88 + 0.12 * p;
+                        const wWidth = sCtx.measureText(wObj.text).width;
+                        sCtx.translate(curX + wWidth / 2, baseY + offsetY);
+                        sCtx.scale(scale, scale);
+                        sCtx.fillStyle = isLight ? '#0D1117' : '#F5F7FA';
+                        sCtx.fillText(wObj.text, -wWidth / 2, 0);
+                        sCtx.restore();
+
+                        curX += sCtx.measureText(wObj.text + ' ').width;
+                    });
+                });
+
+                // 3. Плашка-бейдж снизу
+                const badgeAppear = 0.35 + rawWords.length * 0.16 + 0.1;
+                const bLocal = (t - badgeAppear) / 0.6;
+                const bp = springOut(Math.max(0, Math.min(1, bLocal)));
+                const bAlpha = Math.max(0, Math.min(1, bLocal * 2.0));
+
+                if (playSounds && bLocal >= 0 && !studioBadgeFired) {
+                    studioBadgeFired = true;
+                    playSoftClick(1640);
+                }
+
+                sCtx.save();
+                sCtx.globalAlpha = bAlpha;
+                const badgeText = studioBadge || 'MOTION // CODE • 9:16';
+                sCtx.font = '700 36px "JetBrains Mono", monospace';
+                const bw = Math.min(W - 160, sCtx.measureText(badgeText).width + 96);
+                const bh = 96;
+                const bx = (W - bw) / 2;
+                const by = H * 0.68 + (1 - bp) * 70;
+
+                drawRoundedRect(sCtx, bx, by, bw, bh, 48);
+                sCtx.fillStyle = isLight ? '#0D1117' : '#3DBE8B';
+                sCtx.fill();
+
+                sCtx.fillStyle = isLight ? '#FFFFFF' : '#0B0F17';
+                sCtx.textAlign = 'center';
+                sCtx.textBaseline = 'middle';
+                sCtx.fillText(badgeText, W / 2, by + bh / 2 + 2);
+                sCtx.restore();
+
+                // 4. Обязательный водяной знак в бесплатной версии
+                sCtx.save();
+                sCtx.font = '600 34px "JetBrains Mono", monospace';
+                sCtx.textAlign = 'center';
+                sCtx.textBaseline = 'middle';
+                sCtx.fillStyle = isLight ? 'rgba(13, 17, 23, 0.42)' : 'rgba(245, 247, 250, 0.42)';
+                sCtx.fillText('@motioncode_ai_bot', W / 2, H - 110);
+                sCtx.restore();
+
+                // Обновление UI таймкода и ползунка
+                sTimecode.textContent = formatTC(t) + ' / 00:05.00';
+                sPlayhead.style.left = (progress * 100).toFixed(2) + '%';
+            }
+
+            function stopStudioPlayback() {
+                studioPlaying = false;
+                if (studioRaf) cancelAnimationFrame(studioRaf);
+                studioRaf = null;
+                sPlayLabel.textContent = 'Повтор';
+            }
+
+            function startStudioPlayback(withSound, onComplete) {
+                if (studioRaf) cancelAnimationFrame(studioRaf);
+                studioPlaying = true;
+                studioFiredWords = -1;
+                studioBadgeFired = false;
+                sPlayLabel.textContent = 'Пауза';
+                if (withSound) getStudioAudio();
+
+                const t0 = performance.now();
+                function tick(now) {
+                    const t = (now - t0) / 1000;
+                    if (t >= STUDIO_DURATION) {
+                        renderStudioFrame(STUDIO_DURATION, withSound);
+                        stopStudioPlayback();
+                        if (typeof onComplete === 'function') onComplete();
+                        return;
+                    }
+                    renderStudioFrame(t, withSound);
+                    studioRaf = requestAnimationFrame(tick);
+                }
+                studioRaf = requestAnimationFrame(tick);
+            }
+
+            sPlayBtn.addEventListener('click', () => {
+                haptic();
+                if (studioPlaying && !studioExporting) {
+                    stopStudioPlayback();
+                } else {
+                    startStudioPlayback(true);
+                }
+            });
+
+            // Переключение фона холста
+            sBgBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    haptic();
+                    studioBg = btn.getAttribute('data-studio-bg');
+                    sBgBtns.forEach((b) => b.classList.toggle('active', b === btn));
+                    if (!studioPlaying) renderStudioFrame(STUDIO_DURATION, false);
+                });
+            });
+
+            // Раскрытие/сворачивание редактора Сцены 01
+            sTrack1.addEventListener('click', () => {
+                haptic();
+                sEditorDrawer.classList.toggle('open');
+            });
+
+            // Обновление текста и перезапуск кадра
+            sApplyBtn.addEventListener('click', () => {
+                haptic();
+                studioTitle = sTitleInput.value.trim() || 'MOTION // CODE';
+                studioBadge = sBadgeInput.value.trim() || 'MOTION // CODE • 9:16';
+                startStudioPlayback(true);
+            });
+
+            // Экспорт видео (.webm) через canvas.captureStream(60) + MediaRecorder (8 Мбит/с)
+            sExportBtn.addEventListener('click', () => {
+                if (studioExporting) return;
+                haptic();
+
+                if (typeof sCanvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
+                    sExportStatus.textContent = 'Ваш браузер не поддерживает запись Canvas MediaRecorder. Откройте в Chrome / Safari на ПК.';
+                    return;
+                }
+
+                studioExporting = true;
+                sExportBtn.disabled = true;
+                sExportBtn.textContent = 'Рендер 1080×1920 60fps...';
+                sExportStatus.textContent = 'Идёт запись 5 секунд со встроенным водяным знаком @motioncode_ai_bot...';
+
+                const stream = sCanvas.captureStream(60);
+                let mimeType = 'video/webm;codecs=vp9';
+                if (!MediaRecorder.isTypeSupported(mimeType)) mimeType = 'video/webm;codecs=vp8';
+                if (!MediaRecorder.isTypeSupported(mimeType)) mimeType = 'video/webm';
+
+                const chunks = [];
+                let recorder;
+                try {
+                    recorder = new MediaRecorder(stream, {
+                        mimeType,
+                        videoBitsPerSecond: 8000000
+                    });
+                } catch (err) {
+                    recorder = new MediaRecorder(stream);
+                }
+
+                recorder.ondataavailable = (e) => {
+                    if (e.data && e.data.size > 0) chunks.push(e.data);
+                };
+
+                recorder.onstop = () => {
+                    const blob = new Blob(chunks, { type: 'video/webm' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'motion_code_9x16.webm';
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+                    studioExporting = false;
+                    sExportBtn.disabled = false;
+                    sExportBtn.textContent = 'Скачать видео (.webm)';
+                    sExportStatus.textContent = 'Готово! Файл motion_code_9x16.webm сохранён (с водяным знаком @motioncode_ai_bot).';
+                };
+
+                recorder.start();
+                startStudioPlayback(false, () => {
+                    setTimeout(() => {
+                        try { recorder.stop(); } catch (e) {}
+                    }, 120);
+                });
+            });
+
+            // Первая отрисовка финального кадра (чтобы холст не был пустым при загрузке)
+            renderStudioFrame(2.4, false);
+            sPlayLabel.textContent = 'Пуск';
+
+            // 10. Инструменты вкладки «Обучение»
             function copyText(text) {
                 if (navigator.clipboard && window.isSecureContext) {
                     return navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
@@ -870,7 +1467,6 @@
             setNiche('facts');
 
             // 10.2 Бесплатный шаблон #01: превью + скачивание
-            // Внимание: внутри шаблона нет обратных кавычек и «${», поэтому он безопасен в template literal.
             const TEMPLATE_FREE = `<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -1034,7 +1630,6 @@ body.fill .replay{display:none}
                 restartPreview(true);
             });
 
-            // Превью заново проигрывается, когда попадает в экран (в том числе при возврате на вкладку)
             if ('IntersectionObserver' in window) {
                 new IntersectionObserver((entries) => {
                     entries.forEach((en) => { if (en.isIntersecting) restartPreview(false); });
@@ -1098,20 +1693,19 @@ body.fill .replay{display:none}
             });
             renderTodo();
 
-            // 9. Оплата PRO через Telegram.WebApp.sendData
+            // 9. Оплата PRO через Telegram.WebApp.sendData (без изменений)
             const buyProBtn = document.getElementById('buy-pro-btn');
             const testModal = document.getElementById('test-modal');
             const closeModalBtn = document.getElementById('close-modal-btn');
 
             buyProBtn.addEventListener('click', function () {
-      if (tg && typeof tg.sendData === 'function') {
-          tg.sendData(JSON.stringify({ action: 'buy_pro' }));
-          tg.close();
-      } else {
-          testModal.classList.add('show');
-      }
-  });
-
+                if (tg && typeof tg.sendData === 'function') {
+                    tg.sendData(JSON.stringify({ action: 'buy_pro' }));
+                    tg.close();
+                } else {
+                    testModal.classList.add('show');
+                }
+            });
 
             closeModalBtn.addEventListener('click', () => testModal.classList.remove('show'));
             testModal.addEventListener('click', (e) => {

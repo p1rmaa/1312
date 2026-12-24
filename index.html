@@ -944,6 +944,42 @@
             text-align: center;
             padding: 20px;
         }
+        .export-modal-box {
+            max-width: 360px;
+            max-height: calc(100vh - 32px);
+            overflow-y: auto;
+        }
+        .export-preview-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 12px 0 14px;
+            padding: 6px;
+            border-radius: 16px;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+        }
+        .export-preview-video {
+            display: block;
+            width: auto;
+            max-width: 100%;
+            max-height: 290px;
+            aspect-ratio: 9 / 16;
+            border-radius: 11px;
+            background: #050507;
+            outline: none;
+        }
+        .export-modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .export-modal-hint {
+            font-size: 11px;
+            line-height: 1.4;
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
 
         .hidden { display: none !important; }
     </style>
@@ -1539,6 +1575,30 @@
             <div style="font-size:15px;font-weight:700;margin-bottom:8px;">Тестовый режим</div>
             <p id="test-modal-text" style="font-size:12.5px;line-height:1.45;color:var(--text-secondary);margin-bottom:14px;">В Telegram откроется окно оплаты.</p>
             <button id="close-modal-btn" type="button" class="btn-primary w-full">Закрыть</button>
+        </div>
+    </div>
+
+    <!-- EXPORT DONE MODAL -->
+    <div id="export-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+        <div class="panel modal-box export-modal-box">
+            <div class="mono" id="export-modal-badge" style="font-size:10px;color:var(--text-muted);letter-spacing:0.1em;margin-bottom:6px;">РЕНДЕР MP4 ЗАВЕРШЁН</div>
+            <div id="export-modal-title" style="font-size:16px;font-weight:800;letter-spacing:-0.01em;margin-bottom:4px;">Готово! Видео собрано</div>
+            <p id="export-modal-meta" style="font-size:12px;line-height:1.4;color:var(--text-secondary);">1080×1920 • 60 FPS • MP4 (H.264)</p>
+            <div class="export-preview-wrap">
+                <video id="export-preview-video" class="export-preview-video" controls playsinline preload="metadata"></video>
+            </div>
+            <div class="export-modal-actions">
+                <button id="export-download-btn" type="button" class="btn-primary w-full" style="padding:13px 16px;font-size:13.5px;">
+                    <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span id="export-download-label">Скачать файл (.mp4)</span>
+                </button>
+                <a id="export-open-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full" style="text-decoration:none;">
+                    <svg class="ico" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    <span>Открыть в браузере</span>
+                </a>
+                <button id="export-close-btn" type="button" class="btn-secondary btn-sm w-full" style="border-color:transparent;background:transparent;color:var(--text-muted);">Закрыть</button>
+            </div>
+            <p class="export-modal-hint">Если Telegram блокирует загрузку, нажмите «Открыть в браузере» и сохраните видео правой кнопкой мыши («Сохранить видео как...»).</p>
         </div>
     </div>
 
@@ -2681,16 +2741,88 @@
             updateLimitsUI();
 
             // ---------- EXPORT 1080p 60 FPS: WebCodecs MP4 (H.264, 12 Mbps) + WebM fallback ----------
-            function triggerDownload(blob, filename) {
-                const url = URL.createObjectURL(blob);
+            const exportModal = document.getElementById('export-modal');
+            const exportModalBadge = document.getElementById('export-modal-badge');
+            const exportModalMeta = document.getElementById('export-modal-meta');
+            const exportPreviewVideo = document.getElementById('export-preview-video');
+            const exportDownloadBtn = document.getElementById('export-download-btn');
+            const exportDownloadLabel = document.getElementById('export-download-label');
+            const exportOpenBtn = document.getElementById('export-open-btn');
+            const exportCloseBtn = document.getElementById('export-close-btn');
+
+            let currentExportUrl = null;
+            let currentExportFilename = 'motion_code_1080p60.mp4';
+            let exportRevokeTimer = null;
+
+            function scheduleRevokeUrl(url) {
+                if (!url) return;
+                setTimeout(() => {
+                    try { URL.revokeObjectURL(url); } catch (e) {}
+                }, 60000);
+            }
+
+            function openExportModal(blob, filename, metaText, extLabel) {
+                if (exportRevokeTimer) {
+                    clearTimeout(exportRevokeTimer);
+                    exportRevokeTimer = null;
+                }
+                if (currentExportUrl) {
+                    scheduleRevokeUrl(currentExportUrl);
+                }
+
+                currentExportUrl = URL.createObjectURL(blob);
+                currentExportFilename = filename;
+
+                const sizeMb = (blob.size / (1024 * 1024)).toFixed(1);
+                const upperExt = (extLabel || 'mp4').toUpperCase();
+                exportModalBadge.textContent = 'РЕНДЕР ' + upperExt + ' ЗАВЕРШЁН';
+                exportModalMeta.textContent = metaText + ' • ' + sizeMb + ' МБ';
+                exportDownloadLabel.textContent = 'Скачать файл (.' + (extLabel || 'mp4') + ')';
+
+                exportPreviewVideo.src = currentExportUrl;
+                exportPreviewVideo.load();
+                exportOpenBtn.href = currentExportUrl;
+
+                exportModal.classList.add('show');
+            }
+
+            function closeExportModal() {
+                exportModal.classList.remove('show');
+                try {
+                    exportPreviewVideo.pause();
+                } catch (e) {}
+            }
+
+            function downloadCurrentExport() {
+                if (!currentExportUrl) return;
+                haptic();
                 const a = document.createElement('a');
-                a.href = url;
-                a.download = filename;
+                a.href = currentExportUrl;
+                a.download = currentExportFilename;
+                a.rel = 'noopener';
                 document.body.appendChild(a);
                 a.click();
                 a.remove();
-                setTimeout(() => URL.revokeObjectURL(url), 4000);
             }
+
+            exportDownloadBtn.addEventListener('click', downloadCurrentExport);
+            exportOpenBtn.addEventListener('click', (e) => {
+                haptic();
+                if (!currentExportUrl) {
+                    e.preventDefault();
+                    return;
+                }
+                // Let native target="_blank" work, and keep blob URL alive long enough for the new tab
+                if (exportRevokeTimer) clearTimeout(exportRevokeTimer);
+                exportRevokeTimer = setTimeout(() => {}, 1000);
+            });
+            exportCloseBtn.addEventListener('click', () => {
+                haptic();
+                closeExportModal();
+            });
+            exportModal.addEventListener('click', (e) => {
+                if (e.target === exportModal) closeExportModal();
+            });
 
             function finishExport(labelText, statusText) {
                 limits.remaining = Math.max(0, limits.remaining - 1);
@@ -2721,12 +2853,15 @@
                         height,
                         bitrate,
                         framerate: fps,
+                        hardwareAcceleration: 'no-preference',
                         latencyMode: 'quality'
                     };
                     try {
                         const res = await VideoEncoder.isConfigSupported(cfg);
                         if (res && res.supported) {
-                            return res.config || cfg;
+                            return Object.assign({}, res.config || cfg, {
+                                hardwareAcceleration: 'no-preference'
+                            });
                         }
                     } catch (e) {}
                 }
@@ -2770,7 +2905,9 @@
                 });
 
                 try {
-                    encoder.configure(supportedConfig);
+                    encoder.configure(Object.assign({}, supportedConfig, {
+                        hardwareAcceleration: 'no-preference'
+                    }));
 
                     for (let i = 0; i < TOTAL_FRAMES; i++) {
                         if (encodeError) throw encodeError;
@@ -2800,11 +2937,12 @@
                     muxer.finalize();
 
                     const blob = new Blob([muxer.target.buffer], { type: 'video/mp4' });
-                    triggerDownload(blob, 'motion_code_' + activeTpl + '_1080p60.mp4');
+                    const filename = 'motion_code_' + activeTpl + '_1080p60.mp4';
+                    openExportModal(blob, filename, '1080×1920 • 60 FPS • MP4 (H.264)', 'mp4');
 
                     finishExport(
                         'Экспорт 1080p • 60 FPS',
-                        'Сохранено MP4 (H.264) 1080×1920 • 60 FPS • 12 Мбит/с. Осталось сегодня: ' + Math.max(0, limits.remaining - 1) + '.'
+                        'Готово MP4 (H.264) 1080×1920 • 60 FPS • 12 Мбит/с. Нажмите «Скачать файл (.mp4)». Осталось сегодня: ' + Math.max(0, limits.remaining - 1) + '.'
                     );
                     return true;
                 } catch (err) {
@@ -2842,10 +2980,11 @@
                 rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
                 rec.onstop = () => {
                     const blob = new Blob(chunks, { type: 'video/webm' });
-                    triggerDownload(blob, 'motion_code_' + activeTpl + '_1080p60.webm');
+                    const filename = 'motion_code_' + activeTpl + '_1080p60.webm';
+                    openExportModal(blob, filename, '1080×1920 • 60 FPS • WebM (резерв)', 'webm');
                     finishExport(
                         'Экспорт 1080p • 60 FPS',
-                        'Сохранено WebM 1080×1920 • 60 FPS. Осталось сегодня: ' + Math.max(0, limits.remaining - 1) + '.'
+                        'Готово WebM 1080×1920 • 60 FPS. Нажмите «Скачать файл (.webm)». Осталось сегодня: ' + Math.max(0, limits.remaining - 1) + '.'
                     );
                 };
 

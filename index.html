@@ -1657,21 +1657,21 @@
                             <svg class="ico" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
                             <span>Полный Apple Music Live Lyrics</span>
                         </span>
-                        <span class="locked-pill">PLUS 50 ★</span>
+                        <span class="locked-pill">PLUS 20 ★</span>
                     </button>
                     <button type="button" class="locked-row" data-go="pricing">
                         <span class="locked-row-left">
                             <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
                             <span>4K 120 FPS со звуком и хромакеем</span>
                         </span>
-                        <span class="locked-pill">PRO MAX 350 ★</span>
+                        <span class="locked-pill">PRO MAX 100 ★</span>
                     </button>
                     <button type="button" class="locked-row" data-go="pricing">
                         <span class="locked-row-left">
                             <svg class="ico" viewBox="0 0 24 24"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>
                             <span>Свободный холст (ресайз и поворот)</span>
                         </span>
-                        <span class="locked-pill">PRO MAX 350 ★</span>
+                        <span class="locked-pill">PRO MAX 100 ★</span>
                     </button>
                 </div>
             </section>
@@ -1694,7 +1694,7 @@
                     </button>
                     <button type="button" class="btn-secondary w-full" data-go="pricing">
                         <svg class="ico" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
-                        <span>Убрать водяной знак — PLUS 50 ★</span>
+                        <span>Убрать водяной знак — PLUS 20 ★</span>
                     </button>
                 </div>
 
@@ -1706,7 +1706,7 @@
                     </button>
                     <div class="ad-bar-track"><div class="ad-bar-fill" id="ad-bar-fill"></div></div>
                     <button type="button" class="btn-secondary w-full" data-go="pricing">
-                        <span>Снять лимиты и водяной знак — PLUS 50 ★</span>
+                        <span>Снять лимиты и водяной знак — PLUS 20 ★</span>
                     </button>
                 </div>
 
@@ -1801,7 +1801,7 @@
             </section>
         </main>
 
-        <!-- TAB 5: ТАРИФЫ (FREE 0 ★ / PLUS 50 ★ / PRO MAX 350 ★) -->
+        <!-- TAB 5: ТАРИФЫ (FREE 0 ★ / PLUS 20 ★ / PRO MAX 100 ★) -->
         <main id="view-pricing" class="view-section">
             <!-- FREE -->
             <section class="pricing-card">
@@ -1837,7 +1837,7 @@
                     <span class="tier-name">PLUS</span>
                     <span class="tier-badge solid">ПОПУЛЯРНЫЙ</span>
                 </div>
-                <div class="tier-price">50 ★<span>навсегда</span></div>
+                <div class="tier-price">20 ★<span>навсегда</span></div>
                 <div class="tier-list">
                     <div class="tier-feat">
                         <svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
@@ -1857,7 +1857,7 @@
                     </div>
                 </div>
                 <button id="buy-plus-btn" type="button" class="btn-primary w-full" style="padding:13px 16px;font-size:13px;">
-                    <span>Выбрать PLUS — 50 ★</span>
+                    <span>Выбрать PLUS — 20 ★</span>
                 </button>
             </section>
 
@@ -1867,7 +1867,7 @@
                     <span class="tier-name" style="color:#FFFFFF;">PRO MAX</span>
                     <span class="tier-badge pro">STUDIO v6.9</span>
                 </div>
-                <div class="tier-price" style="color:#FFFFFF;">350 ★<span>навсегда</span></div>
+                <div class="tier-price" style="color:#FFFFFF;">100 ★<span>навсегда</span></div>
                 <div class="tier-list">
                     <div class="tier-feat">
                         <svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
@@ -1887,7 +1887,7 @@
                     </div>
                 </div>
                 <button id="buy-pro-btn" type="button" class="btn-pro-white">
-                    <span>Открыть PRO MAX — 350 ★</span>
+                    <span>Открыть PRO MAX — 100 ★</span>
                 </button>
             </section>
         </main>
@@ -1970,73 +1970,6 @@
 
             function haptic() {
                 try { if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged(); } catch (e) {}
-            }
-
-            // ---------- SAFE 3-STEP FILE SAVER (PC / Telegram WebApp 8.0+ / Data URL fallback) ----------
-            async function saveBlobSafely(blob, fileName, mimeType) {
-                if (!blob) return 'empty';
-                const resolvedMime = mimeType || blob.type || 'application/octet-stream';
-                const typedBlob = (blob.type === resolvedMime)
-                    ? blob
-                    : new Blob([blob], { type: resolvedMime });
-                const extMatch = (fileName || '').match(/\.([a-z0-9]+)$/i);
-                const ext = extMatch ? '.' + extMatch[1].toLowerCase() : '';
-
-                // Шаг 1: Системное окно сохранения на ПК (showSaveFilePicker)
-                if (typeof window.showSaveFilePicker === 'function') {
-                    try {
-                        const pickerOpts = { suggestedName: fileName };
-                        if (ext) {
-                            const accept = {};
-                            accept[resolvedMime] = [ext];
-                            pickerOpts.types = [{
-                                description: ext.slice(1).toUpperCase() + ' file',
-                                accept
-                            }];
-                        }
-                        const handle = await window.showSaveFilePicker(pickerOpts);
-                        const writable = await handle.createWritable();
-                        await writable.write(typedBlob);
-                        await writable.close();
-                        return 'picker';
-                    } catch (err) {
-                        if (err && err.name === 'AbortError') {
-                            return 'cancelled';
-                        }
-                        console.warn('showSaveFilePicker unavailable or blocked:', err);
-                    }
-                }
-
-                // Конвертация Blob -> Data URL (base64)
-                const dataUrl = await new Promise((resolve, reject) => {
-                    const reader = new FileReader();
-                    reader.onloadend = () => resolve(reader.result);
-                    reader.onerror = () => reject(reader.error || new Error('FileReader error'));
-                    reader.readAsDataURL(typedBlob);
-                });
-
-                // Шаг 2: Официальный метод Telegram WebApp 8.0+ (downloadFile)
-                if (window.Telegram?.WebApp?.downloadFile) {
-                    try {
-                        window.Telegram.WebApp.downloadFile({
-                            url: dataUrl,
-                            file_name: fileName
-                        });
-                        return 'telegram';
-                    } catch (err) {
-                        console.warn('Telegram.WebApp.downloadFile failed:', err);
-                    }
-                }
-
-                // Шаг 3: Классический резерв (<a href={dataUrl} download={fileName}>)
-                const a = document.createElement('a');
-                a.href = dataUrl;
-                a.download = fileName;
-                a.rel = 'noopener';
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                return 'anchor';
             }
 
             // ---------- FULLSCREEN TOGGLE (Telegram & Browser) ----------
@@ -2574,7 +2507,7 @@
                 `;
                 sfxListEl.appendChild(card);
             });
-            sfxListEl.addEventListener('click', async (e) => {
+            sfxListEl.addEventListener('click', (e) => {
                 const playEl = e.target.closest('[data-sfx-play]');
                 const dlEl = e.target.closest('[data-sfx-dl]');
                 if (playEl) {
@@ -2595,7 +2528,14 @@
                     const item = SFX_PACK.find(s => s.id === dlEl.getAttribute('data-sfx-dl'));
                     if (!item) return;
                     const wavBlob = encodeWav(getSfxSamples(item), SFX_SR);
-                    await saveBlobSafely(wavBlob, item.file, 'audio/wav');
+                    const url = URL.createObjectURL(wavBlob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = item.file;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(() => { try { URL.revokeObjectURL(url); } catch (err) {} }, 15000);
                 }
             });
 
@@ -3845,8 +3785,6 @@
             const exportCloseBtn = document.getElementById('export-close-btn');
 
             let currentExportUrl = null;
-            let currentExportBlob = null;
-            let currentExportMime = 'video/mp4';
             let currentExportFilename = 'motion_code_1080p60.mp4';
 
             function openExportModal(blob, filename, metaText, extLabel) {
@@ -3854,8 +3792,6 @@
                     const prev = currentExportUrl;
                     setTimeout(() => { try { URL.revokeObjectURL(prev); } catch (e) {} }, 60000);
                 }
-                currentExportBlob = blob;
-                currentExportMime = blob.type || (extLabel === 'webm' ? 'video/webm' : 'video/mp4');
                 currentExportUrl = URL.createObjectURL(blob);
                 currentExportFilename = filename;
 
@@ -3875,10 +3811,16 @@
                 exportModal.classList.remove('show');
                 try { exportPreviewVideo.pause(); } catch (e) {}
             }
-            exportDownloadBtn.addEventListener('click', async () => {
-                if (!currentExportBlob) return;
+            exportDownloadBtn.addEventListener('click', () => {
+                if (!currentExportUrl) return;
                 haptic();
-                await saveBlobSafely(currentExportBlob, currentExportFilename, currentExportMime);
+                const a = document.createElement('a');
+                a.href = currentExportUrl;
+                a.download = currentExportFilename;
+                a.rel = 'noopener';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
             });
             exportOpenBtn.addEventListener('click', (e) => {
                 haptic();
@@ -4172,8 +4114,8 @@
                     testModal.classList.add('show');
                 }
             }
-            document.getElementById('buy-plus-btn').addEventListener('click', () => handlePurchase('buy_plus', 'PLUS — 50 ★'));
-            document.getElementById('buy-pro-btn').addEventListener('click', () => handlePurchase('buy_pro', 'PRO MAX — 350 ★'));
+            document.getElementById('buy-plus-btn').addEventListener('click', () => handlePurchase('buy_plus', 'PLUS — 20 ★'));
+            document.getElementById('buy-pro-btn').addEventListener('click', () => handlePurchase('buy_pro', 'PRO MAX — 100 ★'));
             document.getElementById('close-modal-btn').addEventListener('click', () => testModal.classList.remove('show'));
             testModal.addEventListener('click', (e) => { if (e.target === testModal) testModal.classList.remove('show'); });
 

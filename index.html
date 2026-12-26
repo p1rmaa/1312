@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>MOTION || CODE — FREE</title>
+    <title>MOTION || CODE — FREE v6.9</title>
     <!-- Telegram WebApp & AdsGram -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
@@ -16,7 +16,7 @@
     <style>
         /* =========================================================
            THEME TOKENS — OLED Smoked Glass (Dark) / Porcelain (Light)
-           Strict Monochrome MC Aesthetic (Zero Neon, Anti-Neuroslop)
+           Strict Monochrome MC Aesthetic (Studio v6.9)
            ========================================================= */
         :root, [data-theme="dark"] {
             --bg: #050507;
@@ -35,13 +35,14 @@
             --surface-pill-active: #F5F5F7;
             --surface-pill-active-ink: #0A0A0D;
             --input-bg: rgba(10, 10, 14, 0.72);
-            --dock-bg: rgba(18, 18, 22, 0.86);
+            --dock-bg: rgba(18, 18, 22, 0.88);
             --shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
             --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.32);
             --logo-border: rgba(255, 255, 255, 0.15);
             --badge-bg: rgba(255, 255, 255, 0.10);
             --badge-ink: #E5E5EA;
-            --danger-line: rgba(255, 255, 255, 0.45);
+            --danger-bg: rgba(255, 255, 255, 0.08);
+            --danger-border: rgba(255, 255, 255, 0.28);
             --pro-bg: linear-gradient(160deg, #16161B 0%, #09090C 58%, #121217 100%);
             --pro-border: rgba(255, 255, 255, 0.28);
             --pro-text: #FFFFFF;
@@ -65,13 +66,14 @@
             --surface-pill-active: #111113;
             --surface-pill-active-ink: #FFFFFF;
             --input-bg: #F5F5F7;
-            --dock-bg: rgba(255, 255, 255, 0.88);
+            --dock-bg: rgba(255, 255, 255, 0.90);
             --shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
             --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.05);
             --logo-border: rgba(0, 0, 0, 0.12);
             --badge-bg: rgba(0, 0, 0, 0.06);
             --badge-ink: #111113;
-            --danger-line: rgba(17, 17, 19, 0.45);
+            --danger-bg: rgba(0, 0, 0, 0.05);
+            --danger-border: rgba(17, 17, 19, 0.28);
             --pro-bg: linear-gradient(160deg, #16161B 0%, #09090C 58%, #121217 100%);
             --pro-border: rgba(17, 17, 19, 0.85);
             --pro-text: #FFFFFF;
@@ -97,7 +99,7 @@
 
         .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
-        /* Monochrome SVG icon standard (16x16, stroke-width 1.5) */
+        /* Monochrome SVG icon standard */
         .ico {
             width: 16px;
             height: 16px;
@@ -134,26 +136,25 @@
             -webkit-backdrop-filter: blur(20px);
         }
 
-        /* Subtle entrance */
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
         .view-section { display: none; }
-        .view-section.active { display: flex; flex-direction: column; gap: 12px; animation: fadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+        .view-section.active { display: flex; flex-direction: column; gap: 12px; animation: fadeUp 0.26s cubic-bezier(0.16, 1, 0.3, 1); }
 
         /* Header */
         .app-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 8px;
             padding: 4px 2px 12px;
         }
         .brand {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
             min-width: 0;
         }
         .brand-logo {
@@ -166,17 +167,17 @@
         }
         .brand-name {
             font-family: 'Inter', sans-serif;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 800;
             letter-spacing: 0.04em;
             white-space: nowrap;
         }
         .brand-badge {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 9.5px;
+            font-size: 9px;
             font-weight: 700;
             letter-spacing: 0.08em;
-            padding: 3px 7px;
+            padding: 3px 6px;
             border-radius: 999px;
             background: var(--badge-bg);
             color: var(--badge-ink);
@@ -218,14 +219,14 @@
         .theme-toggle {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 7px 11px;
+            gap: 5px;
+            padding: 7px 10px;
             border-radius: 999px;
             background: var(--glass);
             border: 1px solid var(--border);
             color: var(--text);
             font-family: 'JetBrains Mono', monospace;
-            font-size: 10px;
+            font-size: 9.5px;
             font-weight: 600;
             letter-spacing: 0.06em;
             cursor: pointer;
@@ -262,14 +263,67 @@
             border-radius: 999px;
             background: var(--surface-pill);
             border: 1px solid var(--border-subtle);
+            white-space: nowrap;
         }
 
-        /* 8 Templates Grid / Horizontal Scroller */
+        /* Search Input */
+        .search-wrap {
+            position: relative;
+            margin-bottom: 9px;
+        }
+        .search-ico {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+        .search-input {
+            width: 100%;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 500;
+            padding: 9px 32px 9px 34px;
+            border-radius: 11px;
+            outline: none;
+            color: var(--text);
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            transition: border-color 0.18s ease;
+        }
+        .search-input:focus { border-color: var(--border-strong); }
+        .search-input::placeholder { color: var(--text-muted); }
+        .search-clear {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 22px;
+            height: 22px;
+            border: none;
+            border-radius: 50%;
+            background: var(--surface-pill);
+            color: var(--text-secondary);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .search-clear.show { display: flex; }
+
+        /* 12 Templates Grid */
         .tpl-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 7px;
+            max-height: 222px;
+            overflow-y: auto;
+            padding-right: 2px;
         }
+        .tpl-grid::-webkit-scrollbar { width: 3px; }
+        .tpl-grid::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+
         .tpl-btn {
             display: flex;
             align-items: center;
@@ -298,6 +352,13 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
+        .tpl-empty {
+            grid-column: 1 / -1;
+            padding: 16px 8px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
 
         /* Stage / Preview 9:16 */
         .stage-wrap {
@@ -305,7 +366,7 @@
             flex-direction: column;
             align-items: center;
             gap: 10px;
-            margin-top: 4px;
+            margin-top: 2px;
         }
         .stage-toolbar {
             width: 100%;
@@ -376,7 +437,7 @@
             display: block;
         }
 
-        /* Safe Zone 9:16 Overlay (HTML only, NOT rendered into exported video) */
+        /* Safe Zone 9:16 Overlay (HTML only, NOT rendered into video) */
         .safe-zone-overlay {
             position: absolute;
             inset: 0;
@@ -453,6 +514,54 @@
             font-weight: 600;
             color: var(--text-secondary);
             white-space: nowrap;
+        }
+
+        /* Filter pills (5 basic filters) */
+        .filter-row {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 5px;
+        }
+        .filter-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 8px 3px;
+            border-radius: 11px;
+            border: 1px solid var(--border);
+            background: var(--surface-pill);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 9px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+        .filter-btn:active { transform: scale(0.95); }
+        .filter-btn.active {
+            background: var(--surface-pill-active);
+            border-color: var(--surface-pill-active);
+            color: var(--surface-pill-active-ink);
+        }
+        .filter-swatch {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 1px solid var(--border-strong);
+            flex: none;
+        }
+        .sw-none { background: linear-gradient(135deg, #6b7280, #1f2937); }
+        .sw-contrast { background: linear-gradient(135deg, #ffffff, #09090b); }
+        .sw-noir { background: linear-gradient(135deg, #a1a1aa, #000000); }
+        .sw-vhs { background: linear-gradient(135deg, #78716c, #292524); }
+        .sw-oled { background: linear-gradient(135deg, #18181b, #000000); }
+        .filter-btn span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
         }
 
         /* Animation Effects Mini-Grid (5 effects) */
@@ -600,6 +709,24 @@
         .btn-secondary:active { transform: scale(0.97); }
         .btn-secondary:hover { border-color: var(--border-strong); }
 
+        .btn-cancel {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 13px;
+            border-radius: 12px;
+            border: 1px solid var(--danger-border);
+            background: var(--danger-bg);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.18s ease;
+        }
+        .btn-cancel:active { transform: scale(0.97); }
+
         .btn-sm { padding: 7px 11px; font-size: 11.5px; border-radius: 10px; }
         .w-full { width: 100%; }
 
@@ -697,7 +824,46 @@
             margin-top: 8px;
         }
 
-        /* Pricing Cards (Qwen / Claude style) */
+        /* SFX Tab Cards */
+        .sfx-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .sfx-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px;
+            border-radius: 14px;
+            background: var(--surface-pill);
+            border: 1px solid var(--border);
+        }
+        .sfx-info {
+            min-width: 0;
+            flex: 1;
+        }
+        .sfx-name {
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .sfx-desc {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+        .sfx-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex: none;
+        }
+
+        /* Pricing Cards */
         .pricing-card {
             border-radius: 22px;
             padding: 18px;
@@ -817,8 +983,8 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 14px;
-            padding: 14px;
+            gap: 12px;
+            padding: 13px;
             border-radius: 16px;
             background: var(--glass);
             border: 1px solid var(--border);
@@ -878,14 +1044,14 @@
             color: var(--accent-ink);
         }
 
-        /* Floating Dock */
+        /* Floating Dock (5 tabs) */
         .floating-dock {
             position: fixed;
             bottom: calc(12px + env(safe-area-inset-bottom, 0px));
             left: 50%;
             transform: translateX(-50%);
-            width: calc(100% - 24px);
-            max-width: 432px;
+            width: calc(100% - 20px);
+            max-width: 440px;
             padding: 5px;
             border-radius: 22px;
             background: var(--dock-bg);
@@ -894,7 +1060,7 @@
             backdrop-filter: blur(22px);
             -webkit-backdrop-filter: blur(22px);
             display: flex;
-            gap: 4px;
+            gap: 3px;
             z-index: 40;
         }
         .dock-btn {
@@ -904,16 +1070,23 @@
             align-items: center;
             justify-content: center;
             gap: 3px;
-            padding: 8px 4px 7px;
-            border-radius: 16px;
+            padding: 8px 2px 7px;
+            border-radius: 15px;
             border: none;
             background: transparent;
             color: var(--text-muted);
             font-family: inherit;
-            font-size: 10.5px;
+            font-size: 9.5px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.18s ease;
+            min-width: 0;
+        }
+        .dock-btn span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
         }
         .dock-btn.active {
             background: var(--surface-pill);
@@ -989,9 +1162,9 @@
         <!-- HEADER -->
         <header class="app-header">
             <div class="brand">
-                <img src="https://p1rmaa.github.io/1312/bc5575b35ffcd1b5e8d174e698fedf8a.png" alt="MC" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.15);">
+                <img class="brand-logo" src="https://p1rmaa.github.io/1312/bc5575b35ffcd1b5e8d174e698fedf8a.png" alt="MC">
                 <span class="brand-name">MOTION || CODE</span>
-                <span class="brand-badge">FREE</span>
+                <span class="brand-badge">v6.9</span>
             </div>
             <div class="header-actions">
                 <button id="fs-btn" type="button" class="icon-toggle" aria-label="На весь экран" title="На весь экран">
@@ -1006,19 +1179,30 @@
 
         <!-- TAB 1: СТУДИЯ 9:16 -->
         <main id="view-studio" class="view-section active">
-            <!-- 8 Templates Selector -->
+            <!-- 12 Templates Selector + Search -->
             <section class="panel">
                 <div class="panel-head">
                     <div class="panel-title">
                         <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
                         <span>Шаблоны 9:16</span>
                     </div>
-                    <span class="panel-meta">8 / FREE</span>
+                    <span class="panel-meta" id="tpl-count-badge">12 / FREE</span>
+                </div>
+                <div class="search-wrap">
+                    <svg class="ico ico-sm search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input id="tpl-search" type="text" class="search-input" placeholder="Поиск шаблона по названию...">
+                    <button id="tpl-search-clear" type="button" class="search-clear" aria-label="Очистить поиск">
+                        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                    </button>
                 </div>
                 <div class="tpl-grid" id="tpl-selector" role="tablist">
                     <button type="button" class="tpl-btn active" role="tab" data-tpl="subs">
                         <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 13h4M13 13h4M7 16h10"/></svg>
                         <span>Автосубтитры</span>
+                    </button>
+                    <button type="button" class="tpl-btn" role="tab" data-tpl="lyrics">
+                        <svg class="ico" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                        <span>Live Lyrics</span>
                     </button>
                     <button type="button" class="tpl-btn" role="tab" data-tpl="ios">
                         <svg class="ico" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
@@ -1048,6 +1232,19 @@
                         <svg class="ico" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
                         <span>Титры Keynote</span>
                     </button>
+                    <button type="button" class="tpl-btn" role="tab" data-tpl="gaming">
+                        <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>
+                        <span>Гейминг-плашка</span>
+                    </button>
+                    <button type="button" class="tpl-btn" role="tab" data-tpl="steps">
+                        <svg class="ico" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                        <span>Список 01-03</span>
+                    </button>
+                    <button type="button" class="tpl-btn" role="tab" data-tpl="tgnews">
+                        <svg class="ico" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+                        <span>Новость TG</span>
+                    </button>
+                    <div id="tpl-empty" class="tpl-empty hidden">Шаблон не найден</div>
                 </div>
             </section>
 
@@ -1094,6 +1291,39 @@
                 </div>
             </section>
 
+            <!-- 5 Basic Filters -->
+            <section class="panel">
+                <div class="panel-head">
+                    <div class="panel-title">
+                        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>
+                        <span>Фильтр фона и фото</span>
+                    </div>
+                    <span class="panel-meta">5 базовых</span>
+                </div>
+                <div class="filter-row" id="filter-selector">
+                    <button type="button" class="filter-btn active" data-filter="none">
+                        <span class="filter-swatch sw-none"></span>
+                        <span>Оригинал</span>
+                    </button>
+                    <button type="button" class="filter-btn" data-filter="contrast">
+                        <span class="filter-swatch sw-contrast"></span>
+                        <span>Контраст</span>
+                    </button>
+                    <button type="button" class="filter-btn" data-filter="noir">
+                        <span class="filter-swatch sw-noir"></span>
+                        <span>Ч/Б Нуар</span>
+                    </button>
+                    <button type="button" class="filter-btn" data-filter="vhs">
+                        <span class="filter-swatch sw-vhs"></span>
+                        <span>VHS</span>
+                    </button>
+                    <button type="button" class="filter-btn" data-filter="oled">
+                        <span class="filter-swatch sw-oled"></span>
+                        <span>OLED</span>
+                    </button>
+                </div>
+            </section>
+
             <!-- Animation Mini-Grid (5 effects) -->
             <section class="panel">
                 <div class="panel-head">
@@ -1132,7 +1362,7 @@
                 <div class="panel-head">
                     <div class="panel-title">
                         <svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                        <span id="editor-title">Автосубтитры</span>
+                        <span id="editor-title">Автосубтитры поверх скриншота</span>
                     </div>
                     <span class="panel-meta">1080p • 60 FPS</span>
                 </div>
@@ -1172,7 +1402,36 @@
                     </div>
                 </div>
 
-                <!-- 02. Всплывающее уведомление iOS -->
+                <!-- 02. Базовый Live Lyrics (Плеер) -->
+                <div class="field-group" data-fields="lyrics">
+                    <div>
+                        <label class="field-label" for="lyrics-cover">Обложка трека (необязательно)</label>
+                        <label class="file-upload-btn" for="lyrics-cover">
+                            <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                            <span id="lyrics-cover-label">Загрузить обложку</span>
+                        </label>
+                        <input id="lyrics-cover" type="file" accept="image/*" class="hidden">
+                    </div>
+                    <div class="field-row">
+                        <div>
+                            <label class="field-label" for="lyrics-track">Название трека</label>
+                            <input id="lyrics-track" class="field" type="text" maxlength="32" value="Night Drive">
+                        </div>
+                        <div>
+                            <label class="field-label" for="lyrics-artist">Исполнитель</label>
+                            <input id="lyrics-artist" class="field" type="text" maxlength="28" value="MOTION || CODE">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="field-label" for="lyrics-lines">Строки текста (по одной на строку)</label>
+                        <textarea id="lyrics-lines" class="field-textarea" maxlength="220">Ночной город гасит свет
+Мы держим чистый кадр
+Каждый бит идёт в такт
+Твой звук звучит сильней</textarea>
+                    </div>
+                </div>
+
+                <!-- 03. Всплывающее уведомление iOS -->
                 <div class="field-group" data-fields="ios">
                     <div class="field-row">
                         <div>
@@ -1199,7 +1458,7 @@
                     </div>
                 </div>
 
-                <!-- 03. Хук: Проблема -> Решение -->
+                <!-- 04. Хук: Проблема -> Решение -->
                 <div class="field-group" data-fields="hook">
                     <div>
                         <label class="field-label" for="hook-old">Старый вариант (зачёркивается)</label>
@@ -1215,7 +1474,7 @@
                     </div>
                 </div>
 
-                <!-- 04. Таймер-интрига 00:05 -->
+                <!-- 05. Таймер-интрига 00:05 -->
                 <div class="field-group" data-fields="timer">
                     <div>
                         <label class="field-label" for="timer-head">Заголовок над таймером</label>
@@ -1227,7 +1486,7 @@
                     </div>
                 </div>
 
-                <!-- 05. Счётчик цифр KPI -->
+                <!-- 06. Счётчик цифр KPI -->
                 <div class="field-group" data-fields="kpi">
                     <div>
                         <label class="field-label" for="kpi-label">Название метрики</label>
@@ -1253,7 +1512,7 @@
                     </div>
                 </div>
 
-                <!-- 06. Сравнение До / После -->
+                <!-- 07. Сравнение До / После -->
                 <div class="field-group" data-fields="compare">
                     <div>
                         <label class="field-label" for="cmp-title">Заголовок</label>
@@ -1273,7 +1532,7 @@
                     </div>
                 </div>
 
-                <!-- 07. Поисковый запрос -->
+                <!-- 08. Поисковый запрос -->
                 <div class="field-group" data-fields="search">
                     <div>
                         <label class="field-label" for="search-query">Запрос в строке поиска</label>
@@ -1285,7 +1544,7 @@
                     </div>
                 </div>
 
-                <!-- 08. Титры в стиле Keynote -->
+                <!-- 09. Титры в стиле Keynote -->
                 <div class="field-group" data-fields="keynote">
                     <div>
                         <label class="field-label" for="key-title">Крупный заголовок</label>
@@ -1308,6 +1567,76 @@
                     </div>
                 </div>
 
+                <!-- 10. Гейминг-плашка (Ник / Ранг) -->
+                <div class="field-group" data-fields="gaming">
+                    <div class="field-row">
+                        <div>
+                            <label class="field-label" for="gm-nick">Никнейм</label>
+                            <input id="gm-nick" class="field" type="text" maxlength="20" value="KAIRO_X">
+                        </div>
+                        <div>
+                            <label class="field-label" for="gm-rank">Ранг / Лига</label>
+                            <input id="gm-rank" class="field" type="text" maxlength="22" value="RADIANT #14">
+                        </div>
+                    </div>
+                    <div class="field-row">
+                        <div>
+                            <label class="field-label" for="gm-game">Игра / Тег</label>
+                            <input id="gm-game" class="field" type="text" maxlength="20" value="VALORANT • EU">
+                        </div>
+                        <div>
+                            <label class="field-label" for="gm-stat">Показатель</label>
+                            <input id="gm-stat" class="field" type="text" maxlength="20" value="K/D 2.4 • WR 68%">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="field-label" for="gm-sub">Статус снизу</label>
+                        <input id="gm-sub" class="field" type="text" maxlength="32" value="LIVE MATCH • ACE ROUND">
+                    </div>
+                </div>
+
+                <!-- 11. Пошаговый список (01 -> 02 -> 03) -->
+                <div class="field-group" data-fields="steps">
+                    <div>
+                        <label class="field-label" for="st-title">Заголовок списка</label>
+                        <input id="st-title" class="field" type="text" maxlength="34" value="План на 15 секунд">
+                    </div>
+                    <div>
+                        <label class="field-label" for="st-1">Шаг 01</label>
+                        <input id="st-1" class="field" type="text" maxlength="40" value="Сильный хук на 1-й секунде">
+                    </div>
+                    <div>
+                        <label class="field-label" for="st-2">Шаг 02</label>
+                        <input id="st-2" class="field" type="text" maxlength="40" value="Чистый текст без перегруза">
+                    </div>
+                    <div>
+                        <label class="field-label" for="st-3">Шаг 03</label>
+                        <input id="st-3" class="field" type="text" maxlength="40" value="Экспорт 1080p • 60 FPS">
+                    </div>
+                </div>
+
+                <!-- 12. Новость в стиле Telegram-канала -->
+                <div class="field-group" data-fields="tgnews">
+                    <div class="field-row">
+                        <div>
+                            <label class="field-label" for="tg-channel">Канал</label>
+                            <input id="tg-channel" class="field" type="text" maxlength="28" value="MOTION || CODE">
+                        </div>
+                        <div>
+                            <label class="field-label" for="tg-views">Просмотры / Время</label>
+                            <input id="tg-views" class="field" type="text" maxlength="18" value="18.4K • 14:20">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="field-label" for="tg-head">Заголовок новости</label>
+                        <input id="tg-head" class="field" type="text" maxlength="54" value="Вышло обновление студии v6.9">
+                    </div>
+                    <div>
+                        <label class="field-label" for="tg-body">Текст поста</label>
+                        <textarea id="tg-body" class="field-textarea" maxlength="150">Добавлен быстрый покадровый экспорт в MP4, 12 шаблонов, фильтры и набор монтажных SFX.</textarea>
+                    </div>
+                </div>
+
                 <button type="button" id="apply-btn" class="btn-secondary w-full" style="margin-top:12px;">
                     <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
                     <span>Обновить сцену</span>
@@ -1325,31 +1654,24 @@
                 <div class="locked-grid">
                     <button type="button" class="locked-row" data-go="pricing">
                         <span class="locked-row-left">
-                            <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
-                            <span>Фоновое видео MP4</span>
-                        </span>
-                        <span class="locked-pill">Доступно в PLUS / PRO</span>
-                    </button>
-                    <button type="button" class="locked-row" data-go="pricing">
-                        <span class="locked-row-left">
                             <svg class="ico" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-                            <span>Своя MP3-дорожка</span>
+                            <span>Полный Apple Music Live Lyrics</span>
                         </span>
-                        <span class="locked-pill">Доступно в PLUS / PRO</span>
+                        <span class="locked-pill">PLUS 50 ★</span>
                     </button>
                     <button type="button" class="locked-row" data-go="pricing">
                         <span class="locked-row-left">
-                            <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="12" height="4" rx="1"/><rect x="7" y="16" width="14" height="4" rx="1"/></svg>
-                            <span>Многосценовый таймлайн</span>
+                            <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+                            <span>4K 120 FPS со звуком и хромакеем</span>
                         </span>
-                        <span class="locked-pill">Доступно в PLUS / PRO</span>
+                        <span class="locked-pill">PRO MAX 350 ★</span>
                     </button>
                     <button type="button" class="locked-row" data-go="pricing">
                         <span class="locked-row-left">
                             <svg class="ico" viewBox="0 0 24 24"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>
-                            <span>Перетаскивание слоёв</span>
+                            <span>Свободный холст (ресайз и поворот)</span>
                         </span>
-                        <span class="locked-pill">Доступно в PLUS / PRO</span>
+                        <span class="locked-pill">PRO MAX 350 ★</span>
                     </button>
                 </div>
             </section>
@@ -1365,6 +1687,10 @@
                     <button type="button" id="export-btn" class="btn-primary w-full">
                         <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                         <span id="export-btn-label">Экспорт 1080p • 60 FPS</span>
+                    </button>
+                    <button type="button" id="export-cancel-btn" class="btn-cancel w-full hidden">
+                        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                        <span>Отменить рендер</span>
                     </button>
                     <button type="button" class="btn-secondary w-full" data-go="pricing">
                         <svg class="ico" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
@@ -1388,7 +1714,40 @@
             </section>
         </main>
 
-        <!-- TAB 2: ИНСТРУМЕНТЫ / ОБУЧЕНИЕ -->
+        <!-- TAB 2: ШАБЛОНЫ -->
+        <main id="view-templates" class="view-section">
+            <section class="panel">
+                <div class="panel-head">
+                    <div class="panel-title">
+                        <svg class="ico" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                        <span>Каталог сцен</span>
+                    </div>
+                    <span class="panel-meta">12 FREE</span>
+                </div>
+                <div class="search-wrap">
+                    <svg class="ico ico-sm search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input id="cat-search" type="text" class="search-input" placeholder="Поиск по 12 шаблонам...">
+                </div>
+                <div class="cat-grid" id="catalog-grid"></div>
+            </section>
+        </main>
+
+        <!-- TAB 3: ЗВУКИ (.WAV) -->
+        <main id="view-sfx" class="view-section">
+            <section class="panel">
+                <div class="panel-head">
+                    <div class="panel-title">
+                        <svg class="ico" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                        <span>Монтажные звуки (.wav)</span>
+                    </div>
+                    <span class="panel-meta">4 SFX</span>
+                </div>
+                <div class="sfx-list" id="sfx-list"></div>
+                <p class="export-note" style="margin-top:10px;">44.1 кГц • 16-bit PCM WAV. Генерация локально в браузере, без потери качества.</p>
+            </section>
+        </main>
+
+        <!-- TAB 4: ПРОМПТЫ / ЧЕК-ЛИСТ -->
         <main id="view-tools" class="view-section">
             <section class="panel">
                 <div class="panel-head">
@@ -1442,21 +1801,7 @@
             </section>
         </main>
 
-        <!-- TAB 3: ШАБЛОНЫ -->
-        <main id="view-templates" class="view-section">
-            <section class="panel">
-                <div class="panel-head">
-                    <div class="panel-title">
-                        <svg class="ico" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-                        <span>Каталог сцен</span>
-                    </div>
-                    <span class="panel-meta">8 FREE</span>
-                </div>
-                <div class="cat-grid" id="catalog-grid"></div>
-            </section>
-        </main>
-
-        <!-- TAB 4: ТАРИФЫ (3 карточки Qwen / Claude style) -->
+        <!-- TAB 5: ТАРИФЫ (FREE 0 ★ / PLUS 50 ★ / PRO MAX 350 ★) -->
         <main id="view-pricing" class="view-section">
             <!-- FREE -->
             <section class="pricing-card">
@@ -1468,11 +1813,11 @@
                 <div class="tier-list">
                     <div class="tier-feat">
                         <svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                        <span>1080p • 60 FPS</span>
+                        <span>1080p • 60 FPS (12 Мбит/с)</span>
                     </div>
                     <div class="tier-feat">
                         <svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                        <span>8 практичных шаблонов</span>
+                        <span>12 шаблонов + 5 фильтров + 4 звука (.wav)</span>
                     </div>
                     <div class="tier-feat">
                         <svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
@@ -1496,19 +1841,19 @@
                 <div class="tier-list">
                     <div class="tier-feat">
                         <svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                        <span>До 2K QHD (1440p) • 60 FPS</span>
+                        <span>Все 52 шаблона</span>
                     </div>
                     <div class="tier-feat">
                         <svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                        <span>Все шаблоны 9:16 и 16:9</span>
+                        <span>Полный Apple Music Live Lyrics с прыгающим шариком, стикерами и Tap Sync</span>
                     </div>
                     <div class="tier-feat">
                         <svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                        <span>Без водяного знака</span>
+                        <span>Качество до 2K 60 FPS</span>
                     </div>
                     <div class="tier-feat">
                         <svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                        <span>Без дневных лимитов</span>
+                        <span>Без водяного знака и без лимитов</span>
                     </div>
                 </div>
                 <button id="buy-plus-btn" type="button" class="btn-primary w-full" style="padding:13px 16px;font-size:13px;">
@@ -1520,25 +1865,25 @@
             <section class="pricing-card tier-pro">
                 <div class="tier-top">
                     <span class="tier-name" style="color:#FFFFFF;">PRO MAX</span>
-                    <span class="tier-badge pro">STUDIO v6.5</span>
+                    <span class="tier-badge pro">STUDIO v6.9</span>
                 </div>
                 <div class="tier-price" style="color:#FFFFFF;">350 ★<span>навсегда</span></div>
                 <div class="tier-list">
                     <div class="tier-feat">
                         <svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                        <span>До 4K Ultra HD (2160p) • 120 FPS</span>
+                        <span>Свободный холст: ресайз и поворот слоёв на холсте</span>
                     </div>
                     <div class="tier-feat">
                         <svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                        <span>Свободный конструктор слоёв с перетаскиванием</span>
+                        <span>Цветокор, 7 переходов и хромакей</span>
                     </div>
                     <div class="tier-feat">
                         <svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                        <span>Аудиодорожка MP3 и менеджер проектов</span>
+                        <span>Встроенные SFX-звуки, автосубтитры и менеджер проектов</span>
                     </div>
                     <div class="tier-feat">
                         <svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                        <span>Крипто-защита по Telegram ID</span>
+                        <span>Качество до 4K Ultra HD 120 FPS со звуком</span>
                     </div>
                 </div>
                 <button id="buy-pro-btn" type="button" class="btn-pro-white">
@@ -1548,7 +1893,7 @@
         </main>
     </div>
 
-    <!-- BOTTOM DOCK -->
+    <!-- BOTTOM DOCK (5 tabs) -->
     <nav class="floating-dock" aria-label="Навигация">
         <button type="button" class="dock-btn active" data-view="studio">
             <svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><polygon points="10 8.5 16 12 10 15.5 10 8.5"/></svg>
@@ -1557,6 +1902,10 @@
         <button type="button" class="dock-btn" data-view="templates">
             <svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
             <span>Шаблоны</span>
+        </button>
+        <button type="button" class="dock-btn" data-view="sfx">
+            <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span>Звуки</span>
         </button>
         <button type="button" class="dock-btn" data-view="tools">
             <svg class="ico ico-lg" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
@@ -1614,9 +1963,9 @@
             if (window.Telegram?.WebApp) {
                 tg.ready();
                 tg.expand();
-                if (tg.requestFullscreen) {
-                    try { tg.requestFullscreen(); } catch (e) {}
-                }
+                if (tg.isVersionAtLeast && tg.isVersionAtLeast('8.0') && tg.requestFullscreen) {
+    try { tg.requestFullscreen(); } catch (e) {}
+}
             }
 
             function haptic() {
@@ -1630,12 +1979,9 @@
             const FS_EXIT_ICON = '<path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>';
 
             function isFullscreenActive() {
-                if (tg && typeof tg.isFullscreen === 'boolean') {
-                    return tg.isFullscreen;
-                }
+                if (tg && typeof tg.isFullscreen === 'boolean') return tg.isFullscreen;
                 return !!(document.fullscreenElement || document.webkitFullscreenElement);
             }
-
             function updateFullscreenUI() {
                 const active = isFullscreenActive();
                 fsBtn.classList.toggle('active', active);
@@ -1643,7 +1989,6 @@
                 fsBtn.setAttribute('title', active ? 'Выйти из полноэкранного режима' : 'На весь экран');
                 fsIcon.innerHTML = active ? FS_EXIT_ICON : FS_ENTER_ICON;
             }
-
             function toggleFullscreen() {
                 haptic();
                 const useTg = !!(tg && typeof tg.requestFullscreen === 'function');
@@ -1665,7 +2010,6 @@
                     }
                 }
             }
-
             fsBtn.addEventListener('click', toggleFullscreen);
             document.addEventListener('fullscreenchange', updateFullscreenUI);
             document.addEventListener('webkitfullscreenchange', updateFullscreenUI);
@@ -1674,8 +2018,8 @@
             }
             updateFullscreenUI();
 
-            // ---------- THEME (OLED Smoked Glass / Porcelain & Aluminum) ----------
-            const THEME_KEY = 'mc_free_theme_v65';
+            // ---------- THEME (OLED Smoked Glass / Porcelain) ----------
+            const THEME_KEY = 'mc_free_theme_v69';
             const themeBtn = document.getElementById('theme-btn');
             const themeLabel = document.getElementById('theme-label');
             const themeIcon = document.getElementById('theme-icon');
@@ -1694,7 +2038,6 @@
                     } catch (e) {}
                 }
             }
-
             (function initTheme() {
                 let saved = null;
                 try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
@@ -1702,7 +2045,6 @@
                 else if (tg && (tg.colorScheme === 'light' || tg.colorScheme === 'dark')) applyTheme(tg.colorScheme);
                 else applyTheme('dark');
             })();
-
             themeBtn.addEventListener('click', () => {
                 haptic();
                 const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -1715,17 +2057,16 @@
             const views = {
                 studio: document.getElementById('view-studio'),
                 templates: document.getElementById('view-templates'),
+                sfx: document.getElementById('view-sfx'),
                 tools: document.getElementById('view-tools'),
                 pricing: document.getElementById('view-pricing')
             };
-
             function switchView(name) {
                 if (!views[name]) return;
                 dockBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-view') === name));
                 Object.keys(views).forEach(k => views[k].classList.toggle('active', k === name));
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
-
             dockBtns.forEach(b => b.addEventListener('click', () => { haptic(); switchView(b.getAttribute('data-view')); }));
             document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', () => { haptic(); switchView(el.getAttribute('data-go')); }));
 
@@ -1744,53 +2085,109 @@
             const DURATION = 5.0;
             let activeTpl = 'subs';
             let activeAnim = 'spring';
+            let activeFilter = 'none';
             let sceneBg = 'dark';
             let uploadedImg = null;
+            let lyricsCoverImg = null;
             let isPlaying = false;
             let isExporting = false;
+            let exportCancelled = false;
+            let activeMediaRecorder = null;
             let rafId = null;
             let audioCtx = null;
             let firedSounds = new Set();
 
             const TPL_LIST = [
-                { id: 'subs', name: 'Автосубтитры', num: '01' },
-                { id: 'ios', name: 'Плашка iOS', num: '02' },
-                { id: 'hook', name: 'Хук 3 сек', num: '03' },
-                { id: 'timer', name: 'Таймер 00:05', num: '04' },
-                { id: 'kpi', name: 'Счётчик KPI', num: '05' },
-                { id: 'compare', name: 'До / После', num: '06' },
-                { id: 'search', name: 'Поиск', num: '07' },
-                { id: 'keynote', name: 'Титры Keynote', num: '08' }
+                { id: 'subs', name: 'Автосубтитры поверх скриншота', short: 'Автосубтитры', num: '01' },
+                { id: 'lyrics', name: 'Базовый Live Lyrics (Плеер)', short: 'Live Lyrics', num: '02' },
+                { id: 'ios', name: 'Всплывающее уведомление iOS', short: 'Плашка iOS', num: '03' },
+                { id: 'hook', name: 'Хук: Проблема -> Решение', short: 'Хук 3 сек', num: '04' },
+                { id: 'timer', name: 'Таймер-интрига 00:05', short: 'Таймер 00:05', num: '05' },
+                { id: 'kpi', name: 'Счётчик цифр KPI (₽ / ★ / %)', short: 'Счётчик KPI', num: '06' },
+                { id: 'compare', name: 'Сравнение До / После', short: 'До / После', num: '07' },
+                { id: 'search', name: 'Поисковый запрос (печать)', short: 'Поиск', num: '08' },
+                { id: 'keynote', name: 'Титры в стиле Keynote', short: 'Титры Keynote', num: '09' },
+                { id: 'gaming', name: 'Гейминг-плашка (Ник / Ранг)', short: 'Гейминг-плашка', num: '10' },
+                { id: 'steps', name: 'Пошаговый список (01 -> 03)', short: 'Список 01-03', num: '11' },
+                { id: 'tgnews', name: 'Новость в стиле Telegram', short: 'Новость TG', num: '12' }
             ];
             const TPL_MAP = Object.fromEntries(TPL_LIST.map(t => [t.id, t]));
 
-            // Build Catalog tab dynamically
-            const catalogGrid = document.getElementById('catalog-grid');
-            TPL_LIST.forEach(item => {
-                const card = document.createElement('div');
-                card.className = 'cat-card';
-                card.innerHTML = `
-                    <div style="display:flex;align-items:center;justify-content:space-between;">
-                        <span class="mono" style="font-size:10px;color:var(--text-muted);">${item.num}</span>
-                        <span class="mono" style="font-size:9px;padding:2px 6px;border-radius:999px;background:var(--surface-pill);border:1px solid var(--border);">FREE</span>
-                    </div>
-                    <div style="font-size:13px;font-weight:700;">${item.name}</div>
-                `;
-                card.addEventListener('click', () => {
-                    haptic();
-                    selectTemplate(item.id);
-                    switchView('studio');
+            // ---------- SEARCH (Studio + Catalog) ----------
+            const tplSearch = document.getElementById('tpl-search');
+            const tplSearchClear = document.getElementById('tpl-search-clear');
+            const tplEmpty = document.getElementById('tpl-empty');
+            const tplCountBadge = document.getElementById('tpl-count-badge');
+
+            function filterStudioTemplates() {
+                const q = tplSearch.value.trim().toLowerCase();
+                tplSearchClear.classList.toggle('show', q.length > 0);
+                let shown = 0;
+                document.querySelectorAll('#tpl-selector .tpl-btn').forEach(btn => {
+                    const id = btn.getAttribute('data-tpl');
+                    const meta = TPL_MAP[id];
+                    const match = !q || meta.name.toLowerCase().includes(q) || meta.short.toLowerCase().includes(q) || meta.num.includes(q);
+                    btn.classList.toggle('hidden', !match);
+                    if (match) shown++;
                 });
-                catalogGrid.appendChild(card);
+                tplEmpty.classList.toggle('hidden', shown > 0);
+                tplCountBadge.textContent = shown + ' / 12';
+            }
+            tplSearch.addEventListener('input', filterStudioTemplates);
+            tplSearchClear.addEventListener('click', () => {
+                tplSearch.value = '';
+                filterStudioTemplates();
+                tplSearch.focus();
             });
 
-            // Inputs
+            // Catalog tab with search
+            const catalogGrid = document.getElementById('catalog-grid');
+            const catSearch = document.getElementById('cat-search');
+            function renderCatalog(query) {
+                const q = (query || '').trim().toLowerCase();
+                catalogGrid.innerHTML = '';
+                const filtered = TPL_LIST.filter(item => !q || item.name.toLowerCase().includes(q) || item.short.toLowerCase().includes(q) || item.num.includes(q));
+                if (!filtered.length) {
+                    const empty = document.createElement('div');
+                    empty.className = 'tpl-empty';
+                    empty.textContent = 'Ничего не найдено';
+                    catalogGrid.appendChild(empty);
+                    return;
+                }
+                filtered.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'cat-card';
+                    card.innerHTML = `
+                        <div style="display:flex;align-items:center;justify-content:space-between;">
+                            <span class="mono" style="font-size:10px;color:var(--text-muted);">${item.num}</span>
+                            <span class="mono" style="font-size:9px;padding:2px 6px;border-radius:999px;background:var(--surface-pill);border:1px solid var(--border);">FREE</span>
+                        </div>
+                        <div style="font-size:12.5px;font-weight:700;line-height:1.25;">${item.short}</div>
+                        <div style="font-size:10.5px;color:var(--text-muted);line-height:1.3;">${item.name}</div>
+                    `;
+                    card.addEventListener('click', () => {
+                        haptic();
+                        selectTemplate(item.id);
+                        switchView('studio');
+                    });
+                    catalogGrid.appendChild(card);
+                });
+            }
+            catSearch.addEventListener('input', () => renderCatalog(catSearch.value));
+            renderCatalog('');
+
+            // ---------- INPUTS ----------
             const inp = {
                 subsFile: document.getElementById('subs-file'),
                 subsFileLabel: document.getElementById('subs-file-label'),
                 subsText: document.getElementById('subs-text'),
                 subsFont: document.getElementById('subs-font'),
                 subsStyle: document.getElementById('subs-style'),
+                lyricsCover: document.getElementById('lyrics-cover'),
+                lyricsCoverLabel: document.getElementById('lyrics-cover-label'),
+                lyricsTrack: document.getElementById('lyrics-track'),
+                lyricsArtist: document.getElementById('lyrics-artist'),
+                lyricsLines: document.getElementById('lyrics-lines'),
                 iosCount: document.getElementById('ios-count'),
                 iosTime: document.getElementById('ios-time'),
                 iosT1: document.getElementById('ios-t1'),
@@ -1816,7 +2213,20 @@
                 searchHint: document.getElementById('search-hint'),
                 keyTitle: document.getElementById('key-title'),
                 keyFont: document.getElementById('key-font'),
-                keySub: document.getElementById('key-sub')
+                keySub: document.getElementById('key-sub'),
+                gmNick: document.getElementById('gm-nick'),
+                gmRank: document.getElementById('gm-rank'),
+                gmGame: document.getElementById('gm-game'),
+                gmStat: document.getElementById('gm-stat'),
+                gmSub: document.getElementById('gm-sub'),
+                stTitle: document.getElementById('st-title'),
+                st1: document.getElementById('st-1'),
+                st2: document.getElementById('st-2'),
+                st3: document.getElementById('st-3'),
+                tgChannel: document.getElementById('tg-channel'),
+                tgViews: document.getElementById('tg-views'),
+                tgHead: document.getElementById('tg-head'),
+                tgBody: document.getElementById('tg-body')
             };
 
             inp.iosCount.addEventListener('change', () => {
@@ -1824,21 +2234,25 @@
                 if (!isPlaying) renderFrame(2.4, false);
             });
 
-            inp.subsFile.addEventListener('change', (e) => {
-                const file = e.target.files && e.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        uploadedImg = img;
-                        inp.subsFileLabel.textContent = file.name.slice(0, 22);
-                        startPlayback(false);
+            function loadImageInput(inputEl, labelEl, onLoaded) {
+                inputEl.addEventListener('change', (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        const img = new Image();
+                        img.onload = () => {
+                            labelEl.textContent = file.name.slice(0, 22);
+                            onLoaded(img);
+                            startPlayback(false);
+                        };
+                        img.src = ev.target.result;
                     };
-                    img.src = ev.target.result;
-                };
-                reader.readAsDataURL(file);
-            });
+                    reader.readAsDataURL(file);
+                });
+            }
+            loadImageInput(inp.subsFile, inp.subsFileLabel, (img) => { uploadedImg = img; });
+            loadImageInput(inp.lyricsCover, inp.lyricsCoverLabel, (img) => { lyricsCoverImg = img; });
 
             // Safe Zone toggle (UI overlay only)
             safeZoneBtn.addEventListener('click', () => {
@@ -1853,6 +2267,16 @@
                     haptic();
                     sceneBg = btn.getAttribute('data-bg');
                     document.querySelectorAll('[data-bg]').forEach(b => b.classList.toggle('active', b === btn));
+                    if (!isPlaying) renderFrame(2.2, false);
+                });
+            });
+
+            // Filter selector (5 basic filters)
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    haptic();
+                    activeFilter = btn.getAttribute('data-filter');
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
                     if (!isPlaying) renderFrame(2.2, false);
                 });
             });
@@ -1882,7 +2306,7 @@
 
             document.getElementById('apply-btn').addEventListener('click', () => { haptic(); startPlayback(true); });
 
-            // ---------- WEB AUDIO (Pop & Clicks) ----------
+            // ---------- WEB AUDIO (Live cues + 4 Downloadable .WAV SFX) ----------
             function getAudio() {
                 if (!audioCtx) {
                     try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
@@ -1934,6 +2358,187 @@
                 }
             }
 
+            // Encode Float32Array samples to 16-bit PCM mono WAV Blob
+            function encodeWav(samples, sampleRate) {
+                const buffer = new ArrayBuffer(44 + samples.length * 2);
+                const view = new DataView(buffer);
+                function writeStr(offset, str) {
+                    for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+                }
+                writeStr(0, 'RIFF');
+                view.setUint32(4, 36 + samples.length * 2, true);
+                writeStr(8, 'WAVE');
+                writeStr(12, 'fmt ');
+                view.setUint32(16, 16, true);
+                view.setUint16(20, 1, true); // PCM
+                view.setUint16(22, 1, true); // mono
+                view.setUint32(24, sampleRate, true);
+                view.setUint32(28, sampleRate * 2, true);
+                view.setUint16(32, 2, true);
+                view.setUint16(34, 16, true);
+                writeStr(36, 'data');
+                view.setUint32(40, samples.length * 2, true);
+                let offset = 44;
+                for (let i = 0; i < samples.length; i++) {
+                    const s = Math.max(-1, Math.min(1, samples[i]));
+                    view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+                    offset += 2;
+                }
+                return new Blob([buffer], { type: 'audio/wav' });
+            }
+
+            const SFX_SR = 44100;
+            const SFX_PACK = [
+                {
+                    id: 'whoosh',
+                    name: 'Whoosh',
+                    desc: 'Быстрый переход между кадрами',
+                    dur: '0.45 сек',
+                    file: 'mc_whoosh.wav',
+                    synth: () => {
+                        const len = Math.floor(SFX_SR * 0.45);
+                        const out = new Float32Array(len);
+                        let lp = 0;
+                        let bp = 0;
+                        for (let i = 0; i < len; i++) {
+                            const p = i / len;
+                            const env = Math.pow(Math.sin(Math.PI * p), 1.6);
+                            const white = Math.random() * 2 - 1;
+                            const cutoff = 0.04 + 0.34 * Math.sin(Math.PI * p);
+                            lp += cutoff * (white - lp);
+                            bp += (cutoff * 0.8) * ((white - lp) - bp);
+                            out[i] = bp * env * 1.1;
+                        }
+                        return out;
+                    }
+                },
+                {
+                    id: 'pop',
+                    name: 'Pop (iOS UI)',
+                    desc: 'Чистый клик для плашек и субтитров',
+                    dur: '0.12 сек',
+                    file: 'mc_pop.wav',
+                    synth: () => {
+                        const len = Math.floor(SFX_SR * 0.12);
+                        const out = new Float32Array(len);
+                        let phase = 0;
+                        for (let i = 0; i < len; i++) {
+                            const t = i / SFX_SR;
+                            const freq = 520 + 620 * Math.exp(-t * 48);
+                            phase += (2 * Math.PI * freq) / SFX_SR;
+                            const env = Math.min(1, t / 0.004) * Math.exp(-t * 36);
+                            out[i] = Math.sin(phase) * env * 0.78;
+                        }
+                        return out;
+                    }
+                },
+                {
+                    id: 'riser',
+                    name: 'Riser Sweep',
+                    desc: 'Нарастающий разгон перед хуком',
+                    dur: '1.20 сек',
+                    file: 'mc_riser.wav',
+                    synth: () => {
+                        const len = Math.floor(SFX_SR * 1.2);
+                        const out = new Float32Array(len);
+                        let phase = 0;
+                        let lp = 0;
+                        for (let i = 0; i < len; i++) {
+                            const p = i / len;
+                            const freq = 110 + 780 * Math.pow(p, 2.2);
+                            phase += (2 * Math.PI * freq) / SFX_SR;
+                            const white = Math.random() * 2 - 1;
+                            lp += (0.02 + 0.32 * p * p) * (white - lp);
+                            const env = Math.pow(p, 1.8) * (p > 0.96 ? (1 - p) / 0.04 : 1);
+                            out[i] = (Math.sin(phase) * 0.35 + lp * 0.65) * env * 0.82;
+                        }
+                        return out;
+                    }
+                },
+                {
+                    id: 'impact',
+                    name: 'Sub Impact',
+                    desc: 'Плотный бас-удар для цифр и титров',
+                    dur: '0.65 сек',
+                    file: 'mc_sub_impact.wav',
+                    synth: () => {
+                        const len = Math.floor(SFX_SR * 0.65);
+                        const out = new Float32Array(len);
+                        let phase = 0;
+                        for (let i = 0; i < len; i++) {
+                            const t = i / SFX_SR;
+                            const freq = 42 + 125 * Math.exp(-t * 18);
+                            phase += (2 * Math.PI * freq) / SFX_SR;
+                            const env = Math.min(1, t / 0.005) * Math.exp(-t * 5.6);
+                            const punch = (Math.random() * 2 - 1) * Math.exp(-t * 60) * 0.25;
+                            out[i] = Math.tanh((Math.sin(phase) * 1.2 + punch) * env) * 0.85;
+                        }
+                        return out;
+                    }
+                }
+            ];
+
+            const sfxListEl = document.getElementById('sfx-list');
+            const sfxCache = {};
+            function getSfxSamples(item) {
+                if (!sfxCache[item.id]) sfxCache[item.id] = item.synth();
+                return sfxCache[item.id];
+            }
+            SFX_PACK.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'sfx-card';
+                card.innerHTML = `
+                    <div class="sfx-info">
+                        <div class="sfx-name">
+                            <span>${item.name}</span>
+                            <span class="mono" style="font-size:9px;color:var(--text-muted);">${item.dur}</span>
+                        </div>
+                        <div class="sfx-desc">${item.desc}</div>
+                    </div>
+                    <div class="sfx-actions">
+                        <button type="button" class="btn-secondary btn-sm" data-sfx-play="${item.id}" aria-label="Прослушать ${item.name}">
+                            <svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                        </button>
+                        <button type="button" class="btn-primary btn-sm" data-sfx-dl="${item.id}">
+                            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            <span>.WAV</span>
+                        </button>
+                    </div>
+                `;
+                sfxListEl.appendChild(card);
+            });
+            sfxListEl.addEventListener('click', (e) => {
+                const playEl = e.target.closest('[data-sfx-play]');
+                const dlEl = e.target.closest('[data-sfx-dl]');
+                if (playEl) {
+                    haptic();
+                    const item = SFX_PACK.find(s => s.id === playEl.getAttribute('data-sfx-play'));
+                    if (!item) return;
+                    const ac = getAudio();
+                    if (!ac) return;
+                    const samples = getSfxSamples(item);
+                    const buf = ac.createBuffer(1, samples.length, SFX_SR);
+                    buf.copyToChannel(samples, 0);
+                    const src = ac.createBufferSource();
+                    src.buffer = buf;
+                    src.connect(ac.destination);
+                    src.start();
+                } else if (dlEl) {
+                    haptic();
+                    const item = SFX_PACK.find(s => s.id === dlEl.getAttribute('data-sfx-dl'));
+                    if (!item) return;
+                    const wavBlob = encodeWav(getSfxSamples(item), SFX_SR);
+                    const url = URL.createObjectURL(wavBlob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = item.file;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(() => { try { URL.revokeObjectURL(url); } catch (err) {} }, 15000);
+                }
+            });
+
             // ---------- EASING & HELPERS ----------
             function clamp01(x) { return Math.max(0, Math.min(1, x)); }
             function easeOut(t) { const p = clamp01(t); return 1 - Math.pow(1 - p, 3); }
@@ -1942,7 +2547,7 @@
                 if (p === 0 || p === 1) return p;
                 return Math.pow(2, -9 * p) * Math.sin((p * 10 - 0.75) * ((2 * Math.PI) / 3)) + 1;
             }
-            function applyMotion(p, textForType) {
+            function applyMotion(p) {
                 const e = clamp01(p);
                 if (activeAnim === 'spring') {
                     const s = spring(e);
@@ -2008,12 +2613,62 @@
                 return `${weight} ${size}px "Inter", sans-serif`;
             }
 
+            // ---------- FILTER HELPERS ----------
+            function getCanvasFilterCss() {
+                if (activeFilter === 'contrast') return 'contrast(1.34) saturate(1.15)';
+                if (activeFilter === 'noir') return 'grayscale(1) contrast(1.42) brightness(0.95)';
+                if (activeFilter === 'vhs') return 'contrast(1.18) saturate(1.22) sepia(0.16)';
+                if (activeFilter === 'oled') return 'brightness(0.68) contrast(1.28)';
+                return 'none';
+            }
+            function drawFilterOverlay(W, H, t) {
+                if (activeFilter === 'none') return;
+                ctx.save();
+                if (activeFilter === 'contrast') {
+                    const v = ctx.createRadialGradient(W / 2, H / 2, 220, W / 2, H / 2, 1180);
+                    v.addColorStop(0, 'rgba(0,0,0,0)');
+                    v.addColorStop(1, 'rgba(0,0,0,0.42)');
+                    ctx.fillStyle = v;
+                    ctx.fillRect(0, 0, W, H);
+                } else if (activeFilter === 'noir') {
+                    ctx.fillStyle = 'rgba(0,0,0,0.14)';
+                    ctx.fillRect(0, 0, W, H);
+                    const v = ctx.createRadialGradient(W / 2, H / 2, 160, W / 2, H / 2, 1100);
+                    v.addColorStop(0, 'rgba(0,0,0,0)');
+                    v.addColorStop(1, 'rgba(0,0,0,0.58)');
+                    ctx.fillStyle = v;
+                    ctx.fillRect(0, 0, W, H);
+                } else if (activeFilter === 'vhs') {
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.045)';
+                    for (let y = 0; y < H; y += 10) {
+                        ctx.fillRect(0, y, W, 3);
+                    }
+                    const jitter = Math.sin(t * 17) * 4;
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+                    ctx.fillRect(0, ((t * 220) % H) + jitter, W, 6);
+                    ctx.font = fontSpec(600, 26, 'JetBrains Mono');
+                    ctx.fillStyle = 'rgba(255,255,255,0.58)';
+                    ctx.textAlign = 'left';
+                    ctx.fillText('PLAY  ▶  SP', 78, 178);
+                } else if (activeFilter === 'oled') {
+                    ctx.fillStyle = 'rgba(0,0,0,0.32)';
+                    ctx.fillRect(0, 0, W, H);
+                    const v = ctx.createRadialGradient(W / 2, H / 2, 180, W / 2, H / 2, 1120);
+                    v.addColorStop(0, 'rgba(0,0,0,0)');
+                    v.addColorStop(1, 'rgba(0,0,0,0.62)');
+                    ctx.fillStyle = v;
+                    ctx.fillRect(0, 0, W, H);
+                }
+                ctx.restore();
+            }
+
             // ---------- BASE BACKGROUND ----------
             function drawBase(W, H, t, pal) {
+                ctx.save();
+                ctx.filter = getCanvasFilterCss();
                 ctx.fillStyle = pal.bg;
                 ctx.fillRect(0, 0, W, H);
 
-                ctx.save();
                 ctx.strokeStyle = pal.grid;
                 ctx.lineWidth = 2;
                 const step = 108;
@@ -2023,13 +2678,13 @@
                 for (let y = 0; y <= H; y += step) {
                     ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
                 }
-                ctx.restore();
 
                 const g = ctx.createRadialGradient(W / 2, H * 0.25, 40, W / 2, H * 0.25, 680);
                 g.addColorStop(0, pal.isLight ? 'rgba(0,0,0,0.03)' : 'rgba(255,255,255,0.06)');
                 g.addColorStop(1, 'rgba(0,0,0,0)');
                 ctx.fillStyle = g;
                 ctx.fillRect(0, 0, W, H);
+                ctx.restore();
 
                 const p = clamp01(t / DURATION);
                 ctx.fillStyle = pal.border;
@@ -2043,10 +2698,13 @@
             // ---------- TEMPLATE 01: АВТОСУБТИТРЫ ПОВЕРХ СКРИНШОТА ----------
             function drawSubs(W, H, t, pal, sound) {
                 if (uploadedImg) {
+                    ctx.save();
+                    ctx.filter = getCanvasFilterCss();
                     const iw = uploadedImg.width, ih = uploadedImg.height;
                     const scale = Math.max(W / iw, H / ih);
                     const dw = iw * scale, dh = ih * scale;
                     ctx.drawImage(uploadedImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
+                    ctx.restore();
                     const vig = ctx.createLinearGradient(0, H * 0.45, 0, H);
                     vig.addColorStop(0, 'rgba(0,0,0,0.08)');
                     vig.addColorStop(1, 'rgba(0,0,0,0.72)');
@@ -2082,7 +2740,7 @@
                 const segDur = (DURATION - 0.3) / chunks.length;
                 const idx = Math.min(chunks.length - 1, Math.floor(Math.max(0, t - 0.1) / segDur));
                 const localT = (t - 0.1 - idx * segDur) / Math.min(0.42, segDur);
-                const m = applyMotion(localT, chunks[idx]);
+                const m = applyMotion(localT);
                 if (t >= 0.1) cue('sub_' + idx, () => playTick(920 + (idx % 3) * 140), sound);
 
                 const fam = inp.subsFont.value;
@@ -2126,7 +2784,153 @@
                 ctx.restore();
             }
 
-            // ---------- TEMPLATE 02: ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ iOS ----------
+            // ---------- TEMPLATE 02: БАЗОВЫЙ LIVE LYRICS (ПЛЕЕР) ----------
+            function drawLyrics(W, H, t, pal, sound) {
+                const track = inp.lyricsTrack.value.trim() || 'Night Drive';
+                const artist = inp.lyricsArtist.value.trim() || 'MOTION || CODE';
+                const lines = (inp.lyricsLines.value || '')
+                    .split('\n')
+                    .map(s => s.trim())
+                    .filter(Boolean);
+                const list = lines.length ? lines.slice(0, 5) : ['Ночной город гасит свет', 'Мы держим чистый кадр', 'Каждый бит идёт в такт', 'Твой звук звучит сильней'];
+
+                // Blurred backdrop from cover or soft monochrome glow
+                ctx.save();
+                if (lyricsCoverImg) {
+                    ctx.filter = (getCanvasFilterCss() === 'none' ? '' : getCanvasFilterCss() + ' ') + 'blur(54px) brightness(0.45)';
+                    const iw = lyricsCoverImg.width, ih = lyricsCoverImg.height;
+                    const scale = Math.max(W / iw, H / ih) * 1.1;
+                    ctx.drawImage(lyricsCoverImg, (W - iw * scale) / 2, (H - ih * scale) / 2, iw * scale, ih * scale);
+                } else {
+                    const bgG = ctx.createRadialGradient(W / 2, 520, 60, W / 2, 520, 860);
+                    bgG.addColorStop(0, pal.isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.12)');
+                    bgG.addColorStop(1, 'rgba(0,0,0,0)');
+                    ctx.fillStyle = bgG;
+                    ctx.fillRect(0, 0, W, H);
+                }
+                ctx.restore();
+
+                const darkMode = !!lyricsCoverImg || !pal.isLight;
+                const ink = darkMode ? '#FFFFFF' : '#111113';
+                const muted = darkMode ? 'rgba(255,255,255,0.44)' : 'rgba(17,17,19,0.40)';
+                const cardFill = darkMode ? 'rgba(255,255,255,0.09)' : 'rgba(0,0,0,0.06)';
+                const cardBorder = darkMode ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.12)';
+
+                // Top player header card
+                const mHead = applyMotion(t / 0.55);
+                ctx.save();
+                ctx.globalAlpha = mHead.alpha;
+                ctx.translate(W / 2 + mHead.dx, 370 + mHead.dy);
+                ctx.scale(mHead.scale, mHead.scale);
+
+                roundRect(-430, -96, 860, 192, 34);
+                ctx.fillStyle = cardFill;
+                ctx.fill();
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = cardBorder;
+                ctx.stroke();
+
+                // Cover thumbnail
+                ctx.save();
+                roundRect(-394, -64, 128, 128, 22);
+                ctx.clip();
+                if (lyricsCoverImg) {
+                    const iw = lyricsCoverImg.width, ih = lyricsCoverImg.height;
+                    const sc = Math.max(128 / iw, 128 / ih);
+                    ctx.drawImage(lyricsCoverImg, -394 + (128 - iw * sc) / 2, -64 + (128 - ih * sc) / 2, iw * sc, ih * sc);
+                } else {
+                    ctx.fillStyle = darkMode ? '#141418' : '#111113';
+                    ctx.fillRect(-394, -64, 128, 128);
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.font = fontSpec(800, 42, 'JetBrains Mono');
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('MC', -330, 2);
+                }
+                ctx.restore();
+
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = ink;
+                ctx.font = fontSpec(800, 42, 'Inter');
+                ctx.fillText(track, -236, -18, 560);
+                ctx.fillStyle = muted;
+                ctx.font = fontSpec(600, 28, 'JetBrains Mono');
+                ctx.fillText(artist, -236, 32, 560);
+
+                // Minimal audio bars
+                const barCount = 5;
+                for (let i = 0; i < barCount; i++) {
+                    const bh = 14 + Math.abs(Math.sin(t * 6.5 + i * 1.1)) * 34;
+                    ctx.fillStyle = ink;
+                    roundRect(334 + i * 13, 20 - bh, 7, bh + 12, 4);
+                    ctx.fill();
+                }
+                ctx.restore();
+
+                // Karaoke lines synced evenly over duration
+                const seg = DURATION / list.length;
+                const activeIdx = Math.min(list.length - 1, Math.floor(t / seg));
+                const segP = clamp01((t - activeIdx * seg) / seg);
+                cue('ly_' + activeIdx, () => playTick(760 + (activeIdx % 2) * 120), sound);
+
+                const centerY = 980;
+                const lineGap = 152;
+                list.forEach((line, i) => {
+                    const dist = i - activeIdx;
+                    const y = centerY + dist * lineGap;
+                    if (y < 590 || y > 1470) return;
+
+                    const isAct = i === activeIdx;
+                    const alpha = isAct ? 1 : (Math.abs(dist) === 1 ? 0.34 : 0.16);
+                    const fontSize = isAct ? 62 : 48;
+
+                    ctx.save();
+                    ctx.globalAlpha = alpha;
+                    ctx.font = fontSpec(800, fontSize, 'Montserrat');
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillStyle = ink;
+
+                    if (isAct) {
+                        const words = line.split(/\s+/);
+                        const litCount = Math.max(1, Math.ceil(segP * words.length));
+                        const litStr = words.slice(0, litCount).join(' ');
+                        const restStr = words.slice(litCount).join(' ');
+                        const fullW = Math.min(W - 150, ctx.measureText(line).width);
+                        ctx.textAlign = 'left';
+                        const startX = (W - fullW) / 2;
+                        ctx.fillStyle = ink;
+                        ctx.fillText(litStr, startX, y, W - 150);
+                        if (restStr) {
+                            const lw = ctx.measureText(litStr + ' ').width;
+                            ctx.fillStyle = darkMode ? 'rgba(255,255,255,0.36)' : 'rgba(17,17,19,0.28)';
+                            ctx.fillText(restStr, startX + lw, y, Math.max(40, W - 150 - lw));
+                        }
+                    } else {
+                        ctx.fillText(line, W / 2, y, W - 160);
+                    }
+                    ctx.restore();
+                });
+
+                // Player scrub bar at bottom
+                ctx.save();
+                roundRect(110, 1590, W - 220, 8, 4);
+                ctx.fillStyle = cardBorder;
+                ctx.fill();
+                roundRect(110, 1590, Math.max(10, (W - 220) * clamp01(t / DURATION)), 8, 4);
+                ctx.fillStyle = ink;
+                ctx.fill();
+                ctx.font = fontSpec(600, 24, 'JetBrains Mono');
+                ctx.fillStyle = muted;
+                ctx.textAlign = 'left';
+                ctx.fillText('00:0' + Math.min(5, Math.floor(t)), 110, 1638);
+                ctx.textAlign = 'right';
+                ctx.fillText('00:05', W - 110, 1638);
+                ctx.restore();
+            }
+
+            // ---------- TEMPLATE 03: ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ iOS ----------
             function drawIos(W, H, t, pal, sound) {
                 const timeStr = inp.iosTime.value.trim() || '09:41';
                 const count = inp.iosCount.value === '2' ? 2 : 1;
@@ -2146,11 +2950,10 @@
                     { t: 0.45, title: inp.iosT1.value.trim() || 'Telegram • Сейчас', body: inp.iosB1.value.trim() || 'Новое сообщение', y: 740 },
                     { t: 1.55, title: inp.iosT2.value.trim() || 'Банк • 1 мин', body: inp.iosB2.value.trim() || 'Поступление +25 000 ₽', y: 1030 }
                 ];
-
                 cards.slice(0, count).forEach((c, i) => {
                     const p = (t - c.t) / 0.72;
                     if (t >= c.t) cue('ios_' + i, () => playPop(i === 0 ? 580 : 720, 0.09, 0.14), sound);
-                    const m = applyMotion(p, c.body);
+                    const m = applyMotion(p);
                     if (p <= 0) return;
 
                     ctx.save();
@@ -2186,14 +2989,13 @@
 
                     ctx.font = fontSpec(700, 38, 'Inter');
                     ctx.fillStyle = pal.ink;
-                    const bodyShow = sliceText(c.body, m.ratio);
-                    const lines = wrapLines(bodyShow, cw - 200).slice(0, 2);
+                    const lines = wrapLines(sliceText(c.body, m.ratio), cw - 200).slice(0, 2);
                     lines.forEach((ln, li) => ctx.fillText(ln, -cw / 2 + 148, 12 + li * 48));
                     ctx.restore();
                 });
             }
 
-            // ---------- TEMPLATE 03: ХУК: ПРОБЛЕМА -> РЕШЕНИЕ ----------
+            // ---------- TEMPLATE 04: ХУК: ПРОБЛЕМА -> РЕШЕНИЕ ----------
             function drawHook(W, H, t, pal, sound) {
                 const kicker = inp.hookKicker.value.trim() || 'ХУК • 00:00 — 00:03';
                 const oldTxt = inp.hookOld.value.trim() || '4 часа ручного монтажа';
@@ -2208,7 +3010,7 @@
                 ctx.restore();
 
                 const p1 = (t - 0.15) / 0.6;
-                const m1 = applyMotion(p1, oldTxt);
+                const m1 = applyMotion(p1);
                 if (t >= 0.15) cue('hk1', () => playTick(520), sound);
                 ctx.save();
                 ctx.globalAlpha = m1.alpha * (t > 1.3 ? 0.45 : 1);
@@ -2252,7 +3054,7 @@
                 const p2 = (t - 1.65) / 0.7;
                 if (t >= 1.65) cue('hk2', () => playPop(760, 0.1, 0.14), sound);
                 if (p2 > 0) {
-                    const m2 = applyMotion(p2, newTxt);
+                    const m2 = applyMotion(p2);
                     ctx.save();
                     ctx.globalAlpha = m2.alpha;
                     ctx.translate(W / 2 + m2.dx, 1140 + m2.dy);
@@ -2270,15 +3072,14 @@
                 }
             }
 
-            // ---------- TEMPLATE 04: ТАЙМЕР-ИНТРИГА 00:05 ----------
+            // ---------- TEMPLATE 05: ТАЙМЕР-ИНТРИГА 00:05 ----------
             function drawTimer(W, H, t, pal, sound) {
                 const head = inp.timerHead.value.trim() || 'Досмотри до конца';
                 const sub = inp.timerSub.value.trim() || 'Готовый результат здесь';
                 const remain = Math.max(0, 5 - Math.floor(t));
-                const secKey = 'tm_' + remain;
-                if (t < 4.95) cue(secKey, () => playTick(remain === 0 ? 1320 : 900), sound);
+                if (t < 4.95) cue('tm_' + remain, () => playTick(remain === 0 ? 1320 : 900), sound);
 
-                const mHead = applyMotion(t / 0.55, head);
+                const mHead = applyMotion(t / 0.55);
                 ctx.save();
                 ctx.globalAlpha = mHead.alpha;
                 ctx.translate(W / 2 + mHead.dx, 420 + mHead.dy);
@@ -2315,7 +3116,7 @@
 
                 const pSub = (t - 0.6) / 0.6;
                 if (pSub > 0) {
-                    const mSub = applyMotion(pSub, sub);
+                    const mSub = applyMotion(pSub);
                     ctx.save();
                     ctx.globalAlpha = mSub.alpha;
                     ctx.translate(W / 2 + mSub.dx, 1380 + mSub.dy);
@@ -2335,14 +3136,14 @@
                 }
             }
 
-            // ---------- TEMPLATE 05: СЧЁТЧИК ЦИФР KPI ----------
+            // ---------- TEMPLATE 06: СЧЁТЧИК ЦИФР KPI ----------
             function drawKpi(W, H, t, pal, sound) {
                 const label = inp.kpiLabel.value.trim() || 'Прирост охватов';
                 const target = Math.max(0, Number(inp.kpiValue.value) || 0);
                 const suffix = inp.kpiSuffix.value || '%';
                 const sub = inp.kpiSub.value.trim() || 'За последние 7 дней';
 
-                const m = applyMotion(t / 0.6, label);
+                const m = applyMotion(t / 0.6);
                 ctx.save();
                 ctx.globalAlpha = m.alpha;
                 ctx.translate(W / 2 + m.dx, 920 + m.dy);
@@ -2388,7 +3189,7 @@
                 ctx.restore();
             }
 
-            // ---------- TEMPLATE 06: СРАВНЕНИЕ ДО / ПОСЛЕ ----------
+            // ---------- TEMPLATE 07: СРАВНЕНИЕ ДО / ПОСЛЕ ----------
             function drawCompare(W, H, t, pal, sound) {
                 const title = inp.cmpTitle.value.trim() || 'Результат работы';
                 const lVal = inp.cmpLVal.value.trim() || '120';
@@ -2396,7 +3197,7 @@
                 const rVal = inp.cmpRVal.value.trim() || '48K';
                 const rLbl = inp.cmpRLbl.value.trim() || 'Охват Reels';
 
-                const mT = applyMotion(t / 0.55, title);
+                const mT = applyMotion(t / 0.55);
                 ctx.save();
                 ctx.globalAlpha = mT.alpha;
                 ctx.font = fontSpec(800, 72, 'Montserrat');
@@ -2406,10 +3207,9 @@
                 ctx.fillText(sliceText(title, mT.ratio), W / 2 + mT.dx, 460 + mT.dy, W - 160);
                 ctx.restore();
 
-                const cw = 420, ch = 600, gap = 36;
-                const y = 940;
+                const cw = 420, ch = 600, gap = 36, y = 940;
 
-                const mL = applyMotion((t - 0.35) / 0.65, lVal);
+                const mL = applyMotion((t - 0.35) / 0.65);
                 if (t >= 0.35) cue('cmpL', () => playTick(620), sound);
                 ctx.save();
                 ctx.globalAlpha = mL.alpha;
@@ -2434,7 +3234,7 @@
                 ctx.fillText(lLbl, 0, 150, cw - 60);
                 ctx.restore();
 
-                const mR = applyMotion((t - 0.85) / 0.65, rVal);
+                const mR = applyMotion((t - 0.85) / 0.65);
                 if (t >= 0.85) cue('cmpR', () => playPop(760, 0.09, 0.14), sound);
                 ctx.save();
                 ctx.globalAlpha = mR.alpha;
@@ -2458,7 +3258,7 @@
                 ctx.restore();
             }
 
-            // ---------- TEMPLATE 07: ПОИСКОВЫЙ ЗАПРОС ----------
+            // ---------- TEMPLATE 08: ПОИСКОВЫЙ ЗАПРОС ----------
             function drawSearch(W, H, t, pal, sound) {
                 const q = inp.searchQuery.value.trim() || 'как делать моушн за 15 секунд';
                 const hint = inp.searchHint.value.trim() || 'MOTION || CODE';
@@ -2468,7 +3268,7 @@
                 const chIdx = shown.length;
                 if (t >= 0.3 && chIdx > 0 && typeP < 1) cue('sr_' + chIdx, () => playTick(1000 + (chIdx % 4) * 55), sound);
 
-                const mBox = applyMotion(t / 0.55, q);
+                const mBox = applyMotion(t / 0.55);
                 ctx.save();
                 ctx.globalAlpha = mBox.alpha;
                 ctx.translate(W / 2 + mBox.dx, 840 + mBox.dy);
@@ -2496,8 +3296,7 @@
                 ctx.textBaseline = 'middle';
                 ctx.fillText(shown, -bw / 2 + 126, 2, bw - 180);
 
-                const caretOn = Math.floor(t * 2.6) % 2 === 0;
-                if (caretOn) {
+                if (Math.floor(t * 2.6) % 2 === 0) {
                     const tw = Math.min(bw - 180, ctx.measureText(shown).width);
                     ctx.fillRect(-bw / 2 + 132 + tw, -26, 4, 54);
                 }
@@ -2517,7 +3316,7 @@
                 ctx.restore();
             }
 
-            // ---------- TEMPLATE 08: ТИТРЫ В СТИЛЕ KEYNOTE ----------
+            // ---------- TEMPLATE 09: ТИТРЫ В СТИЛЕ KEYNOTE ----------
             function drawKeynote(W, H, t, pal, sound) {
                 const text = inp.keyTitle.value.trim() || 'Меньше шума. Больше смысла.';
                 const fam = inp.keyFont.value || 'Unbounded';
@@ -2533,7 +3332,7 @@
                     const p = (t - 0.18 - li * 0.24) / 0.72;
                     if (t >= 0.18 + li * 0.24) cue('kn_' + li, () => playPop(600 + li * 90, 0.08, 0.1), sound);
                     if (p <= 0) return;
-                    const m = applyMotion(p, ln);
+                    const m = applyMotion(p);
                     ctx.save();
                     ctx.globalAlpha = m.alpha;
                     ctx.translate(W / 2 + m.dx, startY + li * lh + m.dy);
@@ -2548,7 +3347,7 @@
 
                 const pSub = (t - 0.9) / 0.6;
                 if (pSub > 0) {
-                    const mSub = applyMotion(pSub, sub);
+                    const mSub = applyMotion(pSub);
                     ctx.save();
                     ctx.globalAlpha = mSub.alpha;
                     ctx.translate(W / 2, startY + lines.length * lh + 50 + mSub.dy);
@@ -2561,13 +3360,243 @@
                 }
             }
 
+            // ---------- TEMPLATE 10: ГЕЙМИНГ-ПЛАШКА (НИК / РАНГ) ----------
+            function drawGaming(W, H, t, pal, sound) {
+                const nick = inp.gmNick.value.trim() || 'KAIRO_X';
+                const rank = inp.gmRank.value.trim() || 'RADIANT #14';
+                const game = inp.gmGame.value.trim() || 'VALORANT • EU';
+                const stat = inp.gmStat.value.trim() || 'K/D 2.4 • WR 68%';
+                const sub = inp.gmSub.value.trim() || 'LIVE MATCH • ACE ROUND';
+
+                const m = applyMotion((t - 0.1) / 0.7);
+                if (t >= 0.1) cue('gm_in', () => playPop(520, 0.1, 0.14), sound);
+
+                ctx.save();
+                ctx.globalAlpha = m.alpha;
+                ctx.translate(W / 2 + m.dx, 920 + m.dy);
+                ctx.scale(m.scale, m.scale);
+
+                // Subtle status pill above card
+                roundRect(-240, -340, 480, 68, 34);
+                ctx.fillStyle = pal.card;
+                ctx.fill();
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = pal.border;
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(-186, -306, 9, 0, Math.PI * 2);
+                ctx.fillStyle = pal.ink;
+                ctx.globalAlpha = m.alpha * (0.45 + 0.55 * Math.abs(Math.sin(t * 4.5)));
+                ctx.fill();
+                ctx.globalAlpha = m.alpha;
+
+                ctx.font = fontSpec(700, 26, 'JetBrains Mono');
+                ctx.fillStyle = pal.ink;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(sub, 16, -305, 360);
+
+                // Main Player Card
+                const cw = 900, ch = 460;
+                roundRect(-cw / 2, -230, cw, ch, 40);
+                ctx.fillStyle = pal.card;
+                ctx.fill();
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = pal.border;
+                ctx.stroke();
+
+                // Left geometric rank emblem
+                roundRect(-cw / 2 + 52, -168, 172, 172, 32);
+                ctx.fillStyle = pal.cardAlt;
+                ctx.fill();
+
+                ctx.strokeStyle = pal.cardAltInk;
+                ctx.lineWidth = 7;
+                ctx.beginPath();
+                ctx.moveTo(-cw / 2 + 138, -132);
+                ctx.lineTo(-cw / 2 + 186, -82);
+                ctx.lineTo(-cw / 2 + 138, -32);
+                ctx.lineTo(-cw / 2 + 90, -82);
+                ctx.closePath();
+                ctx.stroke();
+
+                ctx.font = fontSpec(800, 32, 'JetBrains Mono');
+                ctx.fillStyle = pal.cardAltInk;
+                ctx.textAlign = 'center';
+                ctx.fillText('#1', -cw / 2 + 138, -80);
+
+                // Right text block
+                ctx.textAlign = 'left';
+                ctx.font = fontSpec(600, 26, 'JetBrains Mono');
+                ctx.fillStyle = pal.muted;
+                ctx.fillText(game.toUpperCase(), -cw / 2 + 266, -136, 560);
+
+                ctx.font = fontSpec(900, 68, 'Unbounded');
+                ctx.fillStyle = pal.ink;
+                ctx.fillText(sliceText(nick.toUpperCase(), m.ratio), -cw / 2 + 266, -66, 580);
+
+                // Rank & stats bar
+                roundRect(-cw / 2 + 52, 56, cw - 104, 120, 24);
+                ctx.fillStyle = pal.isLight ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.06)';
+                ctx.fill();
+
+                ctx.textAlign = 'left';
+                ctx.font = fontSpec(700, 36, 'JetBrains Mono');
+                ctx.fillStyle = pal.ink;
+                ctx.fillText(rank, -cw / 2 + 88, 118, 390);
+
+                ctx.textAlign = 'right';
+                ctx.font = fontSpec(600, 32, 'JetBrains Mono');
+                ctx.fillStyle = pal.muted;
+                ctx.fillText(stat, cw / 2 - 88, 118, 360);
+
+                ctx.restore();
+            }
+
+            // ---------- TEMPLATE 11: ПОШАГОВЫЙ СПИСОК (01 -> 02 -> 03) ----------
+            function drawSteps(W, H, t, pal, sound) {
+                const title = inp.stTitle.value.trim() || 'План на 15 секунд';
+                const items = [
+                    { num: '01', text: inp.st1.value.trim() || 'Сильный хук на 1-й секунде', at: 0.45 },
+                    { num: '02', text: inp.st2.value.trim() || 'Чистый текст без перегруза', at: 1.55 },
+                    { num: '03', text: inp.st3.value.trim() || 'Экспорт 1080p • 60 FPS', at: 2.65 }
+                ];
+
+                const mT = applyMotion(t / 0.55);
+                ctx.save();
+                ctx.globalAlpha = mT.alpha;
+                ctx.font = fontSpec(800, 68, 'Montserrat');
+                ctx.fillStyle = pal.ink;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(sliceText(title, mT.ratio), W / 2 + mT.dx, 420 + mT.dy, W - 150);
+                ctx.restore();
+
+                const cw = 900, ch = 220;
+                items.forEach((it, idx) => {
+                    const p = (t - it.at) / 0.65;
+                    if (t >= it.at) cue('st_' + idx, () => playPop(580 + idx * 110, 0.08, 0.12), sound);
+                    if (p <= 0) return;
+                    const m = applyMotion(p);
+                    const y = 700 + idx * 270;
+
+                    ctx.save();
+                    ctx.globalAlpha = m.alpha;
+                    ctx.translate(W / 2 + m.dx, y + m.dy);
+                    ctx.scale(m.scale, m.scale);
+
+                    roundRect(-cw / 2, -ch / 2, cw, ch, 34);
+                    ctx.fillStyle = idx === 2 ? pal.cardAlt : pal.card;
+                    ctx.fill();
+                    if (idx !== 2) {
+                        ctx.lineWidth = 3;
+                        ctx.strokeStyle = pal.border;
+                        ctx.stroke();
+                    }
+
+                    roundRect(-cw / 2 + 38, -56, 112, 112, 26);
+                    ctx.fillStyle = idx === 2 ? pal.cardAltInk : pal.cardAlt;
+                    ctx.fill();
+
+                    ctx.font = fontSpec(800, 44, 'JetBrains Mono');
+                    ctx.fillStyle = idx === 2 ? pal.cardAlt : pal.cardAltInk;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(it.num, -cw / 2 + 94, 2);
+
+                    ctx.textAlign = 'left';
+                    ctx.font = fontSpec(700, 42, 'Inter');
+                    ctx.fillStyle = idx === 2 ? pal.cardAltInk : pal.ink;
+                    const lines = wrapLines(sliceText(it.text, m.ratio), cw - 230).slice(0, 2);
+                    lines.forEach((ln, li) => ctx.fillText(ln, -cw / 2 + 184, (li - (lines.length - 1) / 2) * 52));
+                    ctx.restore();
+                });
+            }
+
+            // ---------- TEMPLATE 12: НОВОСТЬ В СТИЛЕ TELEGRAM-КАНАЛА ----------
+            function drawTgNews(W, H, t, pal, sound) {
+                const channel = inp.tgChannel.value.trim() || 'MOTION || CODE';
+                const views = inp.tgViews.value.trim() || '18.4K • 14:20';
+                const head = inp.tgHead.value.trim() || 'Вышло обновление студии v6.9';
+                const body = inp.tgBody.value.trim() || 'Добавлен быстрый покадровый экспорт в MP4, 12 шаблонов, фильтры и набор монтажных SFX.';
+
+                const m = applyMotion((t - 0.15) / 0.7);
+                if (t >= 0.15) cue('tg_in', () => playPop(640, 0.09, 0.13), sound);
+
+                ctx.save();
+                ctx.globalAlpha = m.alpha;
+                ctx.translate(W / 2 + m.dx, 920 + m.dy);
+                ctx.scale(m.scale, m.scale);
+
+                const cw = 900, ch = 760;
+                roundRect(-cw / 2, -ch / 2, cw, ch, 40);
+                ctx.fillStyle = pal.card;
+                ctx.fill();
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = pal.border;
+                ctx.stroke();
+
+                // Channel header
+                roundRect(-cw / 2 + 52, -ch / 2 + 54, 88, 88, 44);
+                ctx.fillStyle = pal.cardAlt;
+                ctx.fill();
+                ctx.fillStyle = pal.cardAltInk;
+                ctx.font = fontSpec(800, 32, 'JetBrains Mono');
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('MC', -cw / 2 + 96, -ch / 2 + 100);
+
+                ctx.textAlign = 'left';
+                ctx.font = fontSpec(800, 36, 'Inter');
+                ctx.fillStyle = pal.ink;
+                ctx.fillText(channel, -cw / 2 + 164, -ch / 2 + 86, 560);
+
+                ctx.font = fontSpec(600, 24, 'JetBrains Mono');
+                ctx.fillStyle = pal.muted;
+                ctx.fillText('ОФИЦИАЛЬНЫЙ КАНАЛ', -cw / 2 + 164, -ch / 2 + 126, 560);
+
+                // Divider
+                ctx.fillStyle = pal.border;
+                ctx.fillRect(-cw / 2 + 52, -ch / 2 + 178, cw - 104, 2);
+
+                // Headline
+                ctx.font = fontSpec(800, 56, 'Montserrat');
+                ctx.fillStyle = pal.ink;
+                const hLines = wrapLines(sliceText(head, m.ratio), cw - 110).slice(0, 3);
+                hLines.forEach((ln, i) => ctx.fillText(ln, -cw / 2 + 54, -ch / 2 + 256 + i * 70));
+
+                // Body
+                const bodyStartY = -ch / 2 + 276 + hLines.length * 70;
+                ctx.font = fontSpec(500, 38, 'Inter');
+                ctx.fillStyle = pal.muted;
+                const bLines = wrapLines(body, cw - 110).slice(0, 4);
+                bLines.forEach((ln, i) => ctx.fillText(ln, -cw / 2 + 54, bodyStartY + i * 54));
+
+                // Footer views
+                ctx.fillStyle = pal.border;
+                ctx.fillRect(-cw / 2 + 52, ch / 2 - 112, cw - 104, 2);
+
+                ctx.font = fontSpec(600, 28, 'JetBrains Mono');
+                ctx.fillStyle = pal.muted;
+                ctx.textAlign = 'left';
+                ctx.fillText('ПОСТ • 9:16', -cw / 2 + 54, ch / 2 - 58);
+
+                ctx.textAlign = 'right';
+                ctx.fillStyle = pal.ink;
+                ctx.fillText(views, cw / 2 - 54, ch / 2 - 58);
+                ctx.restore();
+            }
+
             // ---------- MAIN RENDER ----------
             function renderFrame(t, withSound) {
                 const W = 1080, H = 1920;
                 const pal = getPalette();
+                ctx.filter = 'none';
                 drawBase(W, H, t, pal);
 
                 if (activeTpl === 'subs') drawSubs(W, H, t, pal, withSound);
+                else if (activeTpl === 'lyrics') drawLyrics(W, H, t, pal, withSound);
                 else if (activeTpl === 'ios') drawIos(W, H, t, pal, withSound);
                 else if (activeTpl === 'hook') drawHook(W, H, t, pal, withSound);
                 else if (activeTpl === 'timer') drawTimer(W, H, t, pal, withSound);
@@ -2575,13 +3604,19 @@
                 else if (activeTpl === 'compare') drawCompare(W, H, t, pal, withSound);
                 else if (activeTpl === 'search') drawSearch(W, H, t, pal, withSound);
                 else if (activeTpl === 'keynote') drawKeynote(W, H, t, pal, withSound);
+                else if (activeTpl === 'gaming') drawGaming(W, H, t, pal, withSound);
+                else if (activeTpl === 'steps') drawSteps(W, H, t, pal, withSound);
+                else if (activeTpl === 'tgnews') drawTgNews(W, H, t, pal, withSound);
 
-                // Mandatory FREE watermark baked into canvas export
+                // Post-processing overlay for active filter (keeps text crisp!)
+                drawFilterOverlay(W, H, t);
+
+                // Mandatory FREE watermark baked into exported MP4
                 ctx.save();
                 ctx.font = fontSpec(600, 32, 'JetBrains Mono');
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillStyle = (activeTpl === 'subs' && uploadedImg)
+                ctx.fillStyle = (activeTpl === 'subs' && uploadedImg) || (activeTpl === 'lyrics' && lyricsCoverImg)
                     ? 'rgba(255, 255, 255, 0.52)'
                     : (pal.isLight ? 'rgba(17, 17, 19, 0.36)' : 'rgba(245, 245, 247, 0.38)');
                 ctx.fillText('@motioncode_ai_bot', W / 2, H - 108);
@@ -2599,7 +3634,6 @@
                 playLabel.textContent = 'Пуск';
                 playIcon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
             }
-
             function startPlayback(withSound, onDone) {
                 if (rafId) cancelAnimationFrame(rafId);
                 isPlaying = true;
@@ -2622,7 +3656,6 @@
                 }
                 rafId = requestAnimationFrame(tick);
             }
-
             playBtn.addEventListener('click', () => {
                 haptic();
                 if (isExporting) return;
@@ -2642,6 +3675,7 @@
             const exportWrap = document.getElementById('export-wrap');
             const exportBtn = document.getElementById('export-btn');
             const exportBtnLabel = document.getElementById('export-btn-label');
+            const exportCancelBtn = document.getElementById('export-cancel-btn');
             const exportStatus = document.getElementById('export-status');
             const limitBlock = document.getElementById('limit-block');
             const adBtn = document.getElementById('ad-btn');
@@ -2740,7 +3774,7 @@
             });
             updateLimitsUI();
 
-            // ---------- EXPORT 1080p 60 FPS: WebCodecs MP4 (H.264, 12 Mbps) + WebM fallback ----------
+            // ---------- EXPORT 1080p 60 FPS: WebCodecs MP4 (12 Mbps) + Cancel + Done Modal ----------
             const exportModal = document.getElementById('export-modal');
             const exportModalBadge = document.getElementById('export-modal-badge');
             const exportModalMeta = document.getElementById('export-modal-meta');
@@ -2752,24 +3786,12 @@
 
             let currentExportUrl = null;
             let currentExportFilename = 'motion_code_1080p60.mp4';
-            let exportRevokeTimer = null;
-
-            function scheduleRevokeUrl(url) {
-                if (!url) return;
-                setTimeout(() => {
-                    try { URL.revokeObjectURL(url); } catch (e) {}
-                }, 60000);
-            }
 
             function openExportModal(blob, filename, metaText, extLabel) {
-                if (exportRevokeTimer) {
-                    clearTimeout(exportRevokeTimer);
-                    exportRevokeTimer = null;
-                }
                 if (currentExportUrl) {
-                    scheduleRevokeUrl(currentExportUrl);
+                    const prev = currentExportUrl;
+                    setTimeout(() => { try { URL.revokeObjectURL(prev); } catch (e) {} }, 60000);
                 }
-
                 currentExportUrl = URL.createObjectURL(blob);
                 currentExportFilename = filename;
 
@@ -2785,15 +3807,11 @@
 
                 exportModal.classList.add('show');
             }
-
             function closeExportModal() {
                 exportModal.classList.remove('show');
-                try {
-                    exportPreviewVideo.pause();
-                } catch (e) {}
+                try { exportPreviewVideo.pause(); } catch (e) {}
             }
-
-            function downloadCurrentExport() {
+            exportDownloadBtn.addEventListener('click', () => {
                 if (!currentExportUrl) return;
                 haptic();
                 const a = document.createElement('a');
@@ -2803,46 +3821,47 @@
                 document.body.appendChild(a);
                 a.click();
                 a.remove();
-            }
-
-            exportDownloadBtn.addEventListener('click', downloadCurrentExport);
+            });
             exportOpenBtn.addEventListener('click', (e) => {
                 haptic();
-                if (!currentExportUrl) {
-                    e.preventDefault();
-                    return;
-                }
-                // Let native target="_blank" work, and keep blob URL alive long enough for the new tab
-                if (exportRevokeTimer) clearTimeout(exportRevokeTimer);
-                exportRevokeTimer = setTimeout(() => {}, 1000);
+                if (!currentExportUrl) e.preventDefault();
             });
-            exportCloseBtn.addEventListener('click', () => {
-                haptic();
-                closeExportModal();
-            });
-            exportModal.addEventListener('click', (e) => {
-                if (e.target === exportModal) closeExportModal();
-            });
+            exportCloseBtn.addEventListener('click', () => { haptic(); closeExportModal(); });
+            exportModal.addEventListener('click', (e) => { if (e.target === exportModal) closeExportModal(); });
 
-            function finishExport(labelText, statusText) {
+            function setExportBusy(busy) {
+                isExporting = busy;
+                exportBtn.disabled = busy;
+                playBtn.disabled = busy;
+                exportCancelBtn.classList.toggle('hidden', !busy);
+                exportCancelBtn.disabled = false;
+            }
+            function finishExport(statusText) {
                 limits.remaining = Math.max(0, limits.remaining - 1);
                 saveLimits();
                 updateLimitsUI();
-
-                isExporting = false;
-                exportBtn.disabled = false;
-                playBtn.disabled = false;
-                exportBtnLabel.textContent = labelText || 'Экспорт 1080p • 60 FPS';
+                setExportBusy(false);
+                exportBtnLabel.textContent = 'Экспорт 1080p • 60 FPS';
                 exportStatus.textContent = statusText;
             }
-
-            function resetExportOnError(msg) {
-                isExporting = false;
-                exportBtn.disabled = false;
-                playBtn.disabled = false;
+            function resetExport(msg) {
+                setExportBusy(false);
                 exportBtnLabel.textContent = 'Экспорт 1080p • 60 FPS';
                 exportStatus.textContent = msg;
             }
+
+            exportCancelBtn.addEventListener('click', () => {
+                if (!isExporting) return;
+                haptic();
+                exportCancelled = true;
+                exportCancelBtn.disabled = true;
+                exportBtnLabel.textContent = 'Отмена...';
+                exportStatus.textContent = 'Остановка рендера...';
+                if (activeMediaRecorder && activeMediaRecorder.state !== 'inactive') {
+                    stopPlayback();
+                    try { activeMediaRecorder.stop(); } catch (e) {}
+                }
+            });
 
             async function getSupportedH264Config(width, height, fps, bitrate) {
                 const codecs = ['avc1.640028', 'avc1.64002a', 'avc1.4d002a', 'avc1.42002a', 'avc1.640033'];
@@ -2859,9 +3878,7 @@
                     try {
                         const res = await VideoEncoder.isConfigSupported(cfg);
                         if (res && res.supported) {
-                            return Object.assign({}, res.config || cfg, {
-                                hardwareAcceleration: 'no-preference'
-                            });
+                            return Object.assign({}, res.config || cfg, { hardwareAcceleration: 'no-preference' });
                         }
                     } catch (e) {}
                 }
@@ -2869,32 +3886,23 @@
             }
 
             async function exportMP4WebCodecs() {
-                const WIDTH = 1080;
-                const HEIGHT = 1920;
-                const FPS = 60;
-                const BITRATE = 12000000; // 12 Mbps
+                const WIDTH = 1080, HEIGHT = 1920, FPS = 60;
+                const BITRATE = 12000000; // 12 Мбит/с
                 const TOTAL_FRAMES = Math.round(DURATION * FPS);
                 const FRAME_US = Math.round(1000000 / FPS);
 
                 const supportedConfig = await getSupportedH264Config(WIDTH, HEIGHT, FPS, BITRATE);
-                if (!supportedConfig) {
-                    return false;
-                }
+                if (!supportedConfig) return false;
 
                 stopPlayback();
-                isExporting = true;
-                exportBtn.disabled = true;
-                playBtn.disabled = true;
+                exportCancelled = false;
+                setExportBusy(true);
                 exportBtnLabel.textContent = 'Рендер MP4: 0%...';
                 exportStatus.textContent = 'Покадровый рендер H.264 (1080×1920 • 60 FPS • 12 Мбит/с) с водяным знаком @motioncode_ai_bot...';
 
                 const muxer = new window.Mp4Muxer.Muxer({
                     target: new window.Mp4Muxer.ArrayBufferTarget(),
-                    video: {
-                        codec: 'avc',
-                        width: WIDTH,
-                        height: HEIGHT
-                    },
+                    video: { codec: 'avc', width: WIDTH, height: HEIGHT },
                     fastStart: 'in-memory'
                 });
 
@@ -2910,17 +3918,20 @@
                     }));
 
                     for (let i = 0; i < TOTAL_FRAMES; i++) {
+                        if (exportCancelled) {
+                            try { if (encoder.state !== 'closed') encoder.close(); } catch (e) {}
+                            resetExport('Рендер отменён. Лимит не списан.');
+                            renderFrame(1.8, false);
+                            return true;
+                        }
                         if (encodeError) throw encodeError;
 
-                        const t = i / FPS;
-                        renderFrame(t, false);
-
+                        renderFrame(i / FPS, false);
                         const frame = new VideoFrame(canvas, {
                             timestamp: i * FRAME_US,
                             duration: FRAME_US
                         });
-                        const keyFrame = (i % (FPS * 2) === 0);
-                        encoder.encode(frame, { keyFrame });
+                        encoder.encode(frame, { keyFrame: (i % (FPS * 2) === 0) });
                         frame.close();
 
                         if (i % 3 === 0 || i === TOTAL_FRAMES - 1 || encoder.encodeQueueSize > 6) {
@@ -2928,6 +3939,13 @@
                             exportBtnLabel.textContent = 'Рендер MP4: ' + pct + '%...';
                             await new Promise(resolve => setTimeout(resolve, 0));
                         }
+                    }
+
+                    if (exportCancelled) {
+                        try { if (encoder.state !== 'closed') encoder.close(); } catch (e) {}
+                        resetExport('Рендер отменён. Лимит не списан.');
+                        renderFrame(1.8, false);
+                        return true;
                     }
 
                     exportBtnLabel.textContent = 'Сборка MP4: 100%...';
@@ -2939,16 +3957,10 @@
                     const blob = new Blob([muxer.target.buffer], { type: 'video/mp4' });
                     const filename = 'motion_code_' + activeTpl + '_1080p60.mp4';
                     openExportModal(blob, filename, '1080×1920 • 60 FPS • MP4 (H.264)', 'mp4');
-
-                    finishExport(
-                        'Экспорт 1080p • 60 FPS',
-                        'Готово MP4 (H.264) 1080×1920 • 60 FPS • 12 Мбит/с. Нажмите «Скачать файл (.mp4)». Осталось сегодня: ' + Math.max(0, limits.remaining - 1) + '.'
-                    );
+                    finishExport('Готово MP4 (H.264) 1080×1920 • 60 FPS • 12 Мбит/с. Нажмите «Скачать файл (.mp4)». Осталось сегодня: ' + Math.max(0, limits.remaining - 1) + '.');
                     return true;
                 } catch (err) {
-                    try {
-                        if (encoder.state !== 'closed') encoder.close();
-                    } catch (e) {}
+                    try { if (encoder.state !== 'closed') encoder.close(); } catch (e) {}
                     console.warn('WebCodecs MP4 export failed, falling back to MediaRecorder:', err);
                     return false;
                 }
@@ -2956,14 +3968,12 @@
 
             function exportWebmFallback() {
                 if (typeof canvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
-                    resetExportOnError('Браузер не поддерживает экспорт WebCodecs MP4 и MediaRecorder.');
+                    resetExport('Браузер не поддерживает экспорт WebCodecs MP4 и MediaRecorder.');
                     return;
                 }
-
                 stopPlayback();
-                isExporting = true;
-                exportBtn.disabled = true;
-                playBtn.disabled = true;
+                exportCancelled = false;
+                setExportBusy(true);
                 exportBtnLabel.textContent = 'Рендер WebM (резерв)...';
                 exportStatus.textContent = 'WebCodecs недоступен. Запись 5 сек (.webm, 12 Мбит/с) с водяным знаком @motioncode_ai_bot...';
 
@@ -2976,39 +3986,40 @@
                 let rec;
                 try { rec = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 12000000 }); }
                 catch (e) { rec = new MediaRecorder(stream, { videoBitsPerSecond: 12000000 }); }
+                activeMediaRecorder = rec;
 
                 rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
                 rec.onstop = () => {
+                    activeMediaRecorder = null;
+                    if (exportCancelled) {
+                        resetExport('Рендер отменён. Лимит не списан.');
+                        renderFrame(1.8, false);
+                        return;
+                    }
                     const blob = new Blob(chunks, { type: 'video/webm' });
                     const filename = 'motion_code_' + activeTpl + '_1080p60.webm';
                     openExportModal(blob, filename, '1080×1920 • 60 FPS • WebM (резерв)', 'webm');
-                    finishExport(
-                        'Экспорт 1080p • 60 FPS',
-                        'Готово WebM 1080×1920 • 60 FPS. Нажмите «Скачать файл (.webm)». Осталось сегодня: ' + Math.max(0, limits.remaining - 1) + '.'
-                    );
+                    finishExport('Готово WebM 1080×1920 • 60 FPS. Нажмите «Скачать файл (.webm)». Осталось сегодня: ' + Math.max(0, limits.remaining - 1) + '.');
                 };
 
                 rec.start();
                 startPlayback(false, () => {
-                    setTimeout(() => { try { rec.stop(); } catch (e) {} }, 120);
+                    setTimeout(() => { try { if (rec.state !== 'inactive') rec.stop(); } catch (e) {} }, 120);
                 });
             }
 
             exportBtn.addEventListener('click', async () => {
                 if (isExporting || limits.remaining <= 0) return;
                 haptic();
-
                 const canWebCodecs = typeof VideoEncoder === 'function'
                     && typeof VideoFrame === 'function'
                     && window.Mp4Muxer
                     && typeof window.Mp4Muxer.Muxer === 'function'
                     && typeof window.Mp4Muxer.ArrayBufferTarget === 'function';
-
                 if (canWebCodecs) {
                     const ok = await exportMP4WebCodecs();
                     if (ok) return;
                 }
-
                 exportWebmFallback();
             });
 
@@ -3035,9 +4046,7 @@
                     'Звук: синтез кликов через Web Audio API.'
                 ].join('\n');
             }
-            function renderPrompt() {
-                promptOut.textContent = buildPrompt();
-            }
+            function renderPrompt() { promptOut.textContent = buildPrompt(); }
             document.getElementById('niche-row').addEventListener('click', (e) => {
                 const btn = e.target.closest('.pill-choice');
                 if (!btn) return;
@@ -3050,7 +4059,16 @@
             ideaInput.addEventListener('input', renderPrompt);
             promptCopyBtn.addEventListener('click', () => {
                 const text = buildPrompt();
-                if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).catch(() => {});
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text).catch(() => {});
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand('copy'); } catch (e) {}
+                    ta.remove();
+                }
                 promptCopyLabel.textContent = 'Скопировано';
                 setTimeout(() => { promptCopyLabel.textContent = 'Копировать промпт'; }, 1500);
             });
